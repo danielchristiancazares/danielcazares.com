@@ -6,1218 +6,487 @@
     <title>Daniel Cazares — Software Engineer</title>
     <meta name="description" content="Software engineer building distributed systems, graphics engines, and occasionally writing Latin poetry. Work includes Vulkan backends, CUDA ray tracers, and healthcare infrastructure." />
     <meta name="author" content="Daniel Cazares" />
-    <meta name="theme-color" content="#17140f" />
-
-    <!-- Open Graph -->
+    <meta name="theme-color" content="#151412" />
+    <link rel="canonical" href="https://danielcazares.com/" />
     <meta property="og:title" content="Daniel Cazares — Software Engineer" />
-    <meta property="og:description" content="Building distributed systems, graphics engines, and occasionally writing Latin poetry." />
+    <meta property="og:description" content="Graphics engines. Distributed systems. A little Latin poetry along the way." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://danielcazares.com" />
-    <meta property="og:image" content="https://danielcazares.com/og-image.png" />
-
-    <!-- Twitter Card -->
+    <meta property="og:url" content="https://danielcazares.com/" />
+    <meta property="og:image" content="https://danielcazares.com/spacecraft.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Daniel Cazares — Software Engineer" />
-    <meta name="twitter:description" content="Building distributed systems, graphics engines, and occasionally writing Latin poetry." />
-    <meta name="twitter:image" content="https://danielcazares.com/og-image.png" />
-
-    <!-- Favicon -->
-    <link rel="icon" href="/favicon.svg" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Theme flash-guard: apply stored/preferred theme before first paint -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-          var theme = saved || (prefersLight ? 'light' : 'dark');
-          if (theme === 'light') {
-            document.documentElement.setAttribute('data-theme', 'light');
-          }
-        } catch (e) {}
-      })();
-    </script>
-
+    <meta name="twitter:description" content="Graphics engines. Distributed systems. A little Latin poetry along the way." />
+    <meta name="twitter:image" content="https://danielcazares.com/spacecraft.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Writing by Daniel Cazares" href="/rss.xml" />
+    <link rel="preload" href="/spacecraft.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/fonts.css" />
     <style>
-      /* ============================================================
-         DESIGN TOKENS
-         :root = dark default; [data-theme="light"] = override
-         ============================================================ */
       :root {
-        color-scheme: dark light;
-
-        /* Core palette — dark base */
-        --paper: #17140f;
-        --ink: #f1ebe0;
-        --muted: #d6cfc2;
-        --meta: #a09787;
-
-        /* Accents — exactly two tints */
-        --accent: #e8755a;          /* interactive / status only */
-        --accent-muted: #b3887a;    /* tech chips / secondary accent text */
-        --accent-2: #4db3c7;
-
-        /* Derived accent tints */
-        --accent-tint: rgba(232, 117, 90, 0.10);
-        --accent-radial: rgba(232, 117, 90, 0.08);
-        --accent-glow: rgba(232, 117, 90, 0.28);
-
-        /* Status pill palette */
-        --status-shipped: var(--accent);
-        --status-shipped-tint: var(--accent-tint);
-        --status-in-progress: #d4a040;
-        --status-in-progress-tint: rgba(212, 160, 64, 0.10);
-        --status-research: #8b8cc7;
-        --status-research-tint: rgba(139, 140, 199, 0.10);
-        --status-archived: #8a8478;
-        --status-archived-tint: rgba(138, 132, 120, 0.10);
-
-        /* Primary button text — dark on bright coral */
-        --btn-primary-text: #14100a;
-
-        /* Surfaces & lines */
-        --surface: rgba(28, 24, 20, 0.55);
-        --surface-strong: rgba(32, 28, 24, 0.80);
-        --nav-bg: rgba(23, 20, 15, 0.78);
-        --line: rgba(241, 235, 224, 0.10);
-        --line-strong: rgba(241, 235, 224, 0.22);
-        --tint-subtle: rgba(241, 235, 224, 0.04);
-        --tint-hover: rgba(241, 235, 224, 0.09);
-
-        /* Shadows */
-        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.30);
-        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
-        --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.50);
-
-        /* Radii */
-        --radius-sm: 8px;
-        --radius-md: 14px;
-        --radius-lg: 22px;
-        --radius-pill: 999px;
-
-        /* Spacing — 8px scale */
-        --space-1: 4px;
-        --space-2: 8px;
-        --space-3: 12px;
-        --space-4: 16px;
-        --space-5: 20px;
-        --space-6: 24px;
-        --space-7: 28px;
-        --space-8: 32px;
-        --space-10: 40px;
-        --space-12: 48px;
-        --space-16: 64px;
-        --space-20: 80px;
-        --space-24: 96px;
-        --space-32: 128px;
-
-        /* Type scale (rem-based) */
-        --fs-display: clamp(2.5rem, 5.5vw, 5rem);
-        --fs-h2: clamp(1.75rem, 4vw, 2.5rem);
-        --fs-h3: 1.25rem;
-        --fs-lead: 1.125rem;
-        --fs-body: 1rem;
-        --fs-small: 0.8125rem;
-        --fs-xsmall: 0.75rem;
-
-        /* Background gradients */
-        --bg-grad-1: #2a2420;
-        --bg-grad-2: #2c2420;
-        --bg-grad-3: #1c1815;
-        --bg-grad-4: #141210;
-        --pattern-color: rgba(241, 235, 224, 0.045);
+        color-scheme: dark;
+        --paper: #151412;
+        --ink: #f5f1e9;
+        --muted: #bcb6ad;
+        --meta: #aaa399;
+        --accent: #f08d70;
+        --button-ink: #21150f;
+        --surface: #1d1b18;
+        --surface-hover: #25221e;
+        --writing-surface: #211f1b;
+        --line: #34302b;
+        --nav-height: 4rem;
+        --positive: #bad2b0;
+        --positive-tint: #263024;
+        --progress: #e5c184;
+        --progress-tint: #342b1e;
+        --serif: "Fraunces", "Fraunces fallback", serif;
+        --sans: "Space Grotesk", "Space Grotesk fallback", sans-serif;
       }
-
       [data-theme="light"] {
-        --paper: #f6f1e6;
-        --ink: #1d1912;
-        --muted: #4c4336;
-        --meta: #746857;
-
-        --accent: #c6502f;
-        --accent-muted: #935e50;
-        --accent-2: #1f6f80;
-
-        --accent-tint: rgba(198, 80, 47, 0.10);
-        --accent-radial: rgba(198, 80, 47, 0.08);
-        --accent-glow: rgba(198, 80, 47, 0.25);
-
-        --status-shipped: var(--accent);
-        --status-shipped-tint: var(--accent-tint);
-        --status-in-progress: #9a7020;
-        --status-in-progress-tint: rgba(154, 112, 32, 0.10);
-        --status-research: #5a5e98;
-        --status-research-tint: rgba(90, 94, 152, 0.10);
-        --status-archived: #7a7368;
-        --status-archived-tint: rgba(122, 115, 104, 0.10);
-
-        --btn-primary-text: #fbf5ea;
-
-        --surface: rgba(255, 255, 255, 0.60);
-        --surface-strong: rgba(255, 255, 255, 0.85);
-        --nav-bg: rgba(246, 241, 230, 0.78);
-        --line: rgba(29, 25, 18, 0.12);
-        --line-strong: rgba(29, 25, 18, 0.25);
-        --tint-subtle: rgba(29, 25, 18, 0.04);
-        --tint-hover: rgba(29, 25, 18, 0.08);
-
-        --shadow-sm: 0 2px 8px rgba(31, 22, 12, 0.08);
-        --shadow-md: 0 10px 28px rgba(31, 22, 12, 0.14);
-        --shadow-lg: 0 24px 60px rgba(31, 22, 12, 0.20);
-
-        --bg-grad-1: #fdebd0;
-        --bg-grad-2: #f7c9ad;
-        --bg-grad-3: #f8f3e8;
-        --bg-grad-4: #efe6d6;
-        --pattern-color: rgba(29, 25, 18, 0.030);
+        color-scheme: light;
+        --paper: #faf8f4;
+        --ink: #27251f;
+        --muted: #605b53;
+        --meta: #685f56;
+        --accent: #b5432a;
+        --button-ink: #ffffff;
+        --surface: #f1eee7;
+        --surface-hover: #e9e5dd;
+        --writing-surface: #f0ece4;
+        --line: #dcd7ce;
+        --positive: #3c6436;
+        --positive-tint: #e3eadb;
+        --progress: #7b581d;
+        --progress-tint: #eee4cf;
       }
-
-      /* ============================================================
-         RESET & BASE
-         ============================================================ */
-      *, *::before, *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      html { scroll-behavior: smooth; }
-
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-padding-top: calc(var(--nav-height) + 1.25rem); }
       body {
-        min-height: 100vh;
-        font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
-        font-size: var(--fs-body);
-        line-height: 1.6;
-        color: var(--ink);
+        margin: 0;
         background: var(--paper);
-        position: relative;
-        overflow-x: hidden;
-        transition: background 0.3s ease, color 0.3s ease;
+        color: var(--ink);
+        font: 400 1rem/1.6 var(--sans);
+        -webkit-font-smoothing: antialiased;
       }
-
+      h1, h2, h3, p, figure { margin: 0; }
       a { color: inherit; text-decoration: none; }
-
-      button {
-        font: inherit;
-        color: inherit;
-        background: none;
-        border: none;
-        cursor: pointer;
-      }
-
-      ul { list-style: none; }
-
-      /* ============================================================
-         BACKGROUND LAYERS
-         ============================================================ */
-      .bg-layer {
-        position: fixed;
-        inset: 0;
-        z-index: -2;
-        overflow: hidden;
-        pointer-events: none;
-        background: linear-gradient(180deg, var(--bg-grad-3) 0%, var(--bg-grad-4) 100%);
-        transition: background 0.3s ease;
-      }
-
-      .bg-blob {
-        position: absolute;
-        border-radius: 50%;
-        filter: blur(100px);
-        opacity: 0.5;
-      }
-      .bg-blob-1 {
-        top: -12%; left: -12%;
-        width: 48vw; height: 48vw;
-        background: var(--bg-grad-1);
-        animation: float1 28s infinite alternate ease-in-out;
-      }
-      .bg-blob-2 {
-        bottom: 18%; right: -14%;
-        width: 42vw; height: 42vw;
-        background: var(--bg-grad-2);
-        animation: float2 22s infinite alternate ease-in-out;
-      }
-      @keyframes float1 {
-        0%   { transform: translate(0, 0) rotate(0deg); }
-        100% { transform: translate(80px, 40px) rotate(15deg); }
-      }
-      @keyframes float2 {
-        0%   { transform: translate(0, 0) rotate(0deg); }
-        100% { transform: translate(-70px, -30px) rotate(-12deg); }
-      }
-
-      /* Coral radial behind hero — draws eye to Currently card */
-      .bg-radial {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: -1;
-        background: radial-gradient(
-          600px circle at 85% 12%,
-          var(--accent-radial),
-          transparent 70%
-        );
-        transition: background 0.3s ease;
-      }
-
-      /* Subtle diagonal grain */
-      .bg-grain {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-        background: repeating-linear-gradient(
-          135deg,
-          var(--pattern-color) 0,
-          var(--pattern-color) 1px,
-          transparent 1px,
-          transparent 13px
-        );
-      }
-
-      /* ============================================================
-         TOP NAV
-         ============================================================ */
-      .top-nav {
-        position: fixed;
-        top: 0; left: 0; right: 0;
-        z-index: 50;
-        padding: var(--space-4) clamp(var(--space-5), 4vw, var(--space-8));
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: var(--nav-bg);
-        backdrop-filter: blur(10px) saturate(140%);
-        -webkit-backdrop-filter: blur(10px) saturate(140%);
-        border-bottom: 1px solid var(--line);
-      }
-
-      .nav-mark {
-        font-family: "Fraunces", "Georgia", serif;
-        font-weight: 700;
-        font-size: 1.2rem;
-        letter-spacing: 0.02em;
-        color: var(--ink);
-      }
-
-      .theme-toggle {
-        position: relative;
-        width: 40px;
-        height: 40px;
-        border: 1px solid var(--line-strong);
-        border-radius: 50%;
-        background: var(--surface);
-        color: var(--ink);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        transition:
-          transform 0.2s ease,
-          background 0.2s ease,
-          border-color 0.2s ease;
-      }
-      .theme-toggle:hover {
-        border-color: var(--accent);
-        background: var(--surface-strong);
-        transform: translateY(-1px);
-      }
-      .theme-toggle svg {
-        position: absolute;
-        width: 18px;
-        height: 18px;
-        transition: opacity 0.25s ease, transform 0.25s ease;
-      }
-      /* Dark default: show sun */
-      .theme-toggle .icon-sun  { opacity: 1; transform: rotate(0); }
-      .theme-toggle .icon-moon { opacity: 0; transform: rotate(90deg); }
-      [data-theme="light"] .theme-toggle .icon-sun  { opacity: 0; transform: rotate(-90deg); }
-      [data-theme="light"] .theme-toggle .icon-moon { opacity: 1; transform: rotate(0); }
-
-      /* ============================================================
-         MAIN LAYOUT
-         ============================================================ */
-      main {
-        position: relative;
-        z-index: 1;
-        max-width: 1100px;
-        margin: 0 auto;
-        padding:
-          calc(64px + 7vh)
-          clamp(var(--space-5), 4vw, var(--space-8))
-          var(--space-20);
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-32);
-      }
-
-      section {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-8);
-      }
-
-      section h2 {
-        font-family: "Fraunces", "Georgia", serif;
-        font-size: var(--fs-h2);
-        font-weight: 500;
-        line-height: 1.1;
-        letter-spacing: -0.01em;
-        font-feature-settings: "ss01", "cv11";
-      }
-
-      /* ============================================================
-         HERO
-         ============================================================ */
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-        gap: var(--space-8);
-        align-items: stretch;
-        position: relative;
-        min-height: calc(93vh - 262px);
-        padding-bottom: var(--space-16);
-      }
-
-      .hero-left {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-6);
-      }
-
-      .wordmark {
-        font-family: "Fraunces", "Georgia", serif;
-        font-weight: 700;
-        font-size: var(--fs-display);
-        line-height: 1;
-        letter-spacing: -0.02em;
-        color: var(--ink);
-        white-space: nowrap;
-        font-feature-settings: "ss01", "cv11";
-        animation: wordmark-in 0.4s ease-in 0.05s both;
-      }
-      @keyframes wordmark-in {
-        from { letter-spacing: -0.1em;  opacity: 0; }
-        to   { letter-spacing: -0.02em; opacity: 1; }
-      }
-
-      .lead {
-        font-size: var(--fs-lead);
-        line-height: 1.55;
-        color: var(--muted);
-        max-width: 42ch;
-      }
-
-      .btn-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-3);
-        margin-top: var(--space-2);
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--space-2);
-        padding: var(--space-3) var(--space-6);
-        border-radius: var(--radius-pill);
-        font-weight: 600;
-        font-size: 0.95rem;
-        letter-spacing: 0.01em;
-        line-height: 1.2;
-        transition:
-          transform 0.2s ease,
-          box-shadow 0.2s ease,
-          background 0.2s ease,
-          border-color 0.2s ease;
-      }
-      .btn-primary {
-        background: var(--accent);
-        color: var(--btn-primary-text);
-        border: 1px solid var(--accent);
-      }
-      .btn-primary:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 8px 24px var(--accent-glow);
-      }
-      .btn-ghost {
-        background: transparent;
-        color: var(--ink);
-        border: 1px solid var(--line-strong);
-      }
-      .btn-ghost:hover {
-        transform: translateY(-1px);
-        border-color: var(--accent);
-        box-shadow:
-          0 0 0 1px var(--accent) inset,
-          0 8px 24px var(--accent-glow);
-      }
-
-      /* "Currently" — demoted, bottom-aligned with the button row */
-      .hero-right {
-        align-self: end;
-        padding: var(--space-5);
-        border-radius: var(--radius-md);
-        background: var(--surface);
-        border: 1px solid var(--line);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
-      }
-
-      .status-label {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-2);
-        font-size: var(--fs-small);
-        font-weight: 500;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--meta);
-      }
-      .status-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 0 0 var(--accent-glow);
-        animation: pulse-dot 2.2s ease-out infinite;
-      }
-      @keyframes pulse-dot {
-        0%         { box-shadow: 0 0 0 0   var(--accent-glow); }
-        80%, 100%  { box-shadow: 0 0 0 10px rgba(232, 117, 90, 0); }
-      }
-
-      .status-desc {
-        font-size: 0.95rem;
-        color: var(--muted);
-        line-height: 1.55;
-      }
-      .status-cta {
-        font-size: var(--fs-small);
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        color: var(--accent);
-      }
-
-      /* Scroll affordance at hero bottom */
-      .scroll-cue {
-        position: absolute;
-        bottom: var(--space-4);
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--space-2);
-        color: var(--meta);
-        font-size: var(--fs-xsmall);
-        font-weight: 500;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        text-decoration: none;
-        animation: cue-in 0.6s ease 0.5s both;
-        transition: color 0.2s ease;
-      }
-      .scroll-cue:hover { color: var(--accent); }
-      .scroll-cue-chevron {
-        width: 18px;
-        height: 18px;
-        animation: bob 2s ease-in-out infinite;
-      }
-      @keyframes cue-in {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      @keyframes bob {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(5px); }
-      }
-
-      /* ============================================================
-         SELECTED WORK — outlined cards with subtle inner gradient
-         ============================================================ */
-      .card-media {
-        aspect-ratio: 16 / 9;
-        overflow: hidden;
-        margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-5)) 0;
-      }
-      .card-media img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-      .card-media[data-media-type="gradient"] {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background:
-          repeating-linear-gradient(
-            135deg,
-            var(--pattern-color) 0,
-            var(--pattern-color) 1px,
-            transparent 1px,
-            transparent 13px
-          ),
-          var(--accent-tint);
-      }
-      .card-media[data-media-type="gradient"] .media-icon {
-        width: 48px;
-        height: 48px;
-        color: var(--accent);
-        opacity: 0.5;
-      }
-
-      .work-grid {
-        display: grid;
-        gap: var(--space-6);
-      }
-      .work-card {
-        position: relative;
-        padding: var(--space-5);
-        border-radius: var(--radius-md);
-        background:
-          linear-gradient(to bottom, rgba(255,255,255,0.02), rgba(0,0,0,0.02)),
-          var(--surface);
-        border: 1px solid var(--line);
-        overflow: hidden;
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
-        transition:
-          transform 0.15s ease-out,
-          box-shadow 0.3s ease,
-          border-color 0.3s ease;
-      }
-      /* 1px accent-colored left border on hover */
-      .work-card::before {
-        content: "";
-        position: absolute;
-        left: 0; top: 0; bottom: 0;
-        width: 2px;
-        background: var(--accent);
-        opacity: 0;
-        transition: opacity 0.25s ease;
-      }
-      .work-card:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--shadow-md);
-        border-color: var(--line-strong);
-      }
-      .work-card:hover::before { opacity: 1; }
-
-      .work-head {
-        display: flex;
-        align-items: center;
-        gap: var(--space-3);
-        flex-wrap: wrap;
-      }
-      .work-icon {
-        width: 22px;
-        height: 22px;
-        color: var(--accent);
-        flex-shrink: 0;
-      }
-      .work-title {
-        font-family: "Space Grotesk", sans-serif;
-        font-weight: 600;
-        font-size: var(--fs-h3);
-        line-height: 1.3;
-        letter-spacing: -0.005em;
-        color: var(--ink);
-        flex: 1 1 auto;
-      }
-      .status-pill {
-        font-size: var(--fs-xsmall);
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        padding: 4px 10px;
-        border-radius: var(--radius-pill);
-        color: var(--status-in-progress);
-        border: 1px solid var(--status-in-progress);
-        background: var(--status-in-progress-tint);
-      }
-      .status-pill[data-status="shipped"] {
-        color: var(--status-shipped);
-        border-color: var(--status-shipped);
-        background: var(--status-shipped-tint);
-      }
-      .status-pill[data-status="research"] {
-        color: var(--status-research);
-        border-color: var(--status-research);
-        background: var(--status-research-tint);
-      }
-      .status-pill[data-status="archived"] {
-        color: var(--status-archived);
-        border-color: var(--status-archived);
-        background: var(--status-archived-tint);
-      }
-      .work-desc {
-        color: var(--muted);
-        line-height: 1.6;
-        font-size: 0.95rem;
-      }
-      .tech-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-2) var(--space-3);
-        font-size: var(--fs-small);
-        color: var(--accent-muted);
-        font-weight: 500;
-        letter-spacing: 0.01em;
-        margin-top: var(--space-1);
-      }
-
-      /* ============================================================
-         WRITING & CREATIVE — full-width rows, no box
-         ============================================================ */
-      .writing-list {
-        display: flex;
-        flex-direction: column;
-      }
-      .writing-list li {
-        border-bottom: 1px solid var(--line);
-      }
-      .writing-list li:first-child {
-        border-top: 1px solid var(--line);
-      }
-
-      .writing-item {
-        display: grid;
-        grid-template-columns: 1fr auto auto;
-        align-items: center;
-        gap: var(--space-4);
-        padding: var(--space-5) var(--space-2);
-        position: relative;
-        transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-      }
-
-      .writing-title {
-        font-size: 1.05rem;
-        font-weight: 500;
-        color: var(--ink);
-        position: relative;
-        line-height: 1.3;
-      }
-      /* Coral underline grows L→R on hover */
-      .writing-title::after {
-        content: "";
-        position: absolute;
-        left: 0; bottom: -3px;
-        height: 1.5px;
-        width: 0;
-        background: var(--accent);
-        transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-      }
-
-      .writing-tag {
-        font-size: var(--fs-small);
-        font-weight: 500;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--meta);
-        white-space: nowrap;
-      }
-
-      .writing-arrow {
-        color: var(--accent);
-        font-size: 1.1rem;
-        line-height: 1;
-        opacity: 0;
-        transform: translateX(-6px);
-        transition: opacity 0.25s ease, transform 0.25s ease;
-        min-width: 1em;
-        text-align: right;
-      }
-
-      a.writing-item:hover { transform: translateX(4px); }
-      a.writing-item:hover .writing-title::after { width: 100%; }
-      a.writing-item:hover .writing-arrow {
-        opacity: 1;
-        transform: translateX(0);
-      }
-      a.writing-item:focus-visible {
-        outline-offset: -2px;
-        border-radius: var(--radius-sm);
-      }
-
-      .writing-item[data-state="coming-soon"],
-      .writing-item[data-state="draft"] {
-        opacity: 0.55;
-        cursor: default;
-      }
-      .writing-item[data-state="coming-soon"] .writing-arrow,
-      .writing-item[data-state="draft"] .writing-arrow {
-        display: none;
-      }
-
-      /* ============================================================
-         MUSIC EMBED — collapse when empty
-         ============================================================ */
-      .music-embed:empty {
-        display: none;
-      }
-      .music-embed {
-        border-radius: var(--radius-md);
-        overflow: hidden;
-      }
-      .music-embed iframe {
-        width: 100%;
-        border: none;
-        display: block;
-      }
-
-      /* ============================================================
-         CHIPS — Music, Interests (shared tokens with .btn)
-         ============================================================ */
-      .chip-row,
-      .interest-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-3);
-      }
-      .chip {
-        display: inline-flex;
-        align-items: center;
-        padding: var(--space-3) var(--space-6);
-        border-radius: var(--radius-pill);
-        background: var(--tint-subtle);
-        border: none;
-        font-size: 0.95rem;
-        font-weight: 500;
-        color: var(--ink);
-        transition: background 0.2s ease, transform 0.2s ease;
-      }
-      .chip:hover,
-      a.chip:hover,
-      button.chip:hover {
-        background: var(--tint-hover);
-        transform: translateY(-1px);
-      }
-
-      /* ============================================================
-         FOOTER
-         ============================================================ */
-      footer {
-        margin-top: var(--space-4);
-        padding-top: var(--space-6);
-        border-top: 1px solid var(--line);
-        font-size: var(--fs-small);
-        color: var(--meta);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: var(--space-4);
-        flex-wrap: wrap;
-        letter-spacing: 0.02em;
-      }
-      .footer-links {
-        display: flex;
-        gap: var(--space-3);
-      }
-      .footer-link {
-        display: inline-flex;
-        align-items: center;
-        padding: var(--space-2) var(--space-4);
-        border-radius: var(--radius-pill);
-        border: 1px solid var(--line-strong);
-        font-size: var(--fs-small);
-        font-weight: 500;
-        color: var(--ink);
-        text-decoration: none;
-        transition:
-          transform 0.2s ease,
-          border-color 0.2s ease,
-          box-shadow 0.2s ease;
-      }
-      .footer-link:hover {
-        transform: translateY(-1px);
-        border-color: var(--accent);
-        box-shadow: 0 0 0 1px var(--accent) inset;
-      }
-
-      /* ============================================================
-         RESPONSIVE
-         ============================================================ */
-      @media (max-width: 900px) {
-        .hero {
-          grid-template-columns: 1fr;
-          gap: var(--space-8);
-          align-items: start;
-        }
-        .hero-right {
-          order: 3;
-          align-self: stretch;
-        }
-        .wordmark { white-space: normal; }
-      }
-
-      @media (max-width: 600px) {
-        main {
-          padding: calc(56px + 4vh) var(--space-5) var(--space-16);
-          gap: var(--space-20);
-        }
-        .top-nav {
-          padding: var(--space-3) var(--space-5);
-        }
-        .writing-item {
-          grid-template-columns: 1fr auto;
-          gap: var(--space-2);
-          padding: var(--space-4) var(--space-2);
-        }
-        .writing-arrow { display: none; }
-        footer {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-      }
-
-      @media (max-width: 480px) {
-        .btn-row {
-          flex-direction: column;
-          align-items: stretch;
-        }
-        .btn { width: 100%; }
-      }
-
-      /* iOS Safari — disable heavy blur for perf */
-      @supports (-webkit-touch-callout: none) {
-        .bg-blob { filter: blur(50px); animation: none; }
-        .hero-right,
-        .work-card,
-        .top-nav,
-        .theme-toggle {
-          backdrop-filter: none;
-          -webkit-backdrop-filter: none;
-        }
-      }
-
-      @media (max-width: 768px) {
-        .bg-blob { filter: blur(50px); animation: none; }
-        .bg-grain {
-          background-size: auto;
-          opacity: 0.6;
-        }
-      }
-
-      /* ============================================================
-         ENTRANCE ANIMATIONS
-         ============================================================ */
-      @keyframes rise {
-        from { opacity: 0; transform: translateY(14px); }
-        to   { opacity: 1; transform: translateY(0); }
-      }
-      .hero-right,
-      section,
-      footer {
-        animation: rise 0.6s ease-out both;
-      }
-      .hero-right { animation-delay: 0.15s; }
-
-      .work-card { animation: rise 0.6s ease-out both; }
-      .work-card:nth-child(1) { animation-delay: 0.20s; }
-      .work-card:nth-child(2) { animation-delay: 0.28s; }
-      .work-card:nth-child(3) { animation-delay: 0.36s; }
-
-      /* ============================================================
-         ACCESSIBILITY
-         ============================================================ */
-      :focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 2px;
-        border-radius: var(--radius-sm);
-      }
-      .btn:focus-visible,
-      .theme-toggle:focus-visible { outline-offset: 3px; }
-
+      button { font: inherit; }
+      img { display: block; max-width: 100%; }
+      svg { flex: none; }
+      ::selection { background: var(--accent); color: var(--button-ink); }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+      h2[tabindex] { width: fit-content; }
+      .container { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
+      .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
       .skip-link {
-        position: absolute;
-        top: -100px;
-        left: var(--space-4);
-        padding: var(--space-3) var(--space-4);
-        background: var(--ink);
-        color: var(--paper);
-        border-radius: var(--radius-sm);
-        font-weight: 600;
-        z-index: 100;
-        transition: top 0.2s ease;
+        position: fixed; z-index: 100; top: 12px; left: 12px;
+        padding: 12px 20px; border-radius: 8px;
+        background: var(--ink); color: var(--paper);
+        transform: translateY(-150%);
       }
-      .skip-link:focus { top: var(--space-4); }
-
-      .visually-hidden {
-        position: absolute;
-        width: 1px; height: 1px;
-        padding: 0; margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        border: 0;
+      .skip-link:focus { transform: translateY(0); }
+      .top-nav {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--paper); border-bottom: 1px solid var(--line);
       }
-
+      .nav-inner { min-height: var(--nav-height); display: flex; align-items: center; gap: 32px; }
+      .brand { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; margin-right: auto; }
+      .brand-monogram { font: 700 26px/1 var(--serif); letter-spacing: -0.07em; }
+      .brand-name { font-size: 0.875rem; font-weight: 500; }
+      .nav-links { display: flex; gap: 28px; }
+      .nav-links a { display: flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 500; }
+      .nav-links a:hover, .footer-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+      .theme-toggle {
+        flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
+        border: 1px solid var(--line); border-radius: 50%; cursor: pointer;
+        background: transparent; color: var(--ink); transition: background 180ms ease;
+      }
+      .theme-toggle:not([aria-pressed]) { visibility: hidden; }
+      .theme-toggle:hover { background: var(--surface-hover); }
+      .theme-toggle .icon { grid-area: 1 / 1; }
+      .icon-moon, [data-theme="light"] .icon-sun { display: none; }
+      [data-theme="light"] .icon-moon { display: block; }
+      .hero {
+        display: grid; grid-template-columns: 1fr 1.05fr; align-items: start;
+        gap: 64px; padding-block: clamp(28px, 5vh, 56px);
+      }
+      .hero > *, .project-grid > *, .editorial > * { min-width: 0; }
+      .hero-copy { padding-top: 10px; }
+      .eyebrow { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--meta); }
+      .hero .eyebrow { color: var(--accent); margin-bottom: 18px; }
+      .wordmark { font: 500 clamp(3.875rem, 7.8vw, 6.125rem)/0.98 var(--serif); letter-spacing: -0.055em; }
+      .wordmark > span { display: block; }
+      .wordmark .period { color: var(--accent); }
+      .lead { max-width: 26em; margin-top: 22px; font-size: 1.125rem; color: var(--muted); }
+      .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 24px; }
+      .button {
+        display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+        min-height: 48px; padding: 12px 21px; border: 1px solid transparent; border-radius: 999px;
+        background: var(--accent); color: var(--button-ink); font-size: 0.9375rem; font-weight: 600;
+      }
+      .button:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .button .icon { width: 17px; height: 17px; }
+      .text-link {
+        display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+        color: var(--accent); font-size: 0.875rem; font-weight: 600;
+        text-decoration: underline; text-underline-offset: 4px;
+      }
+      .text-link:hover { color: var(--ink); }
+      .text-link .icon { width: 16px; height: 16px; }
+      .availability { display: flex; align-items: center; gap: 9px; margin-top: 18px; font-size: 0.875rem; color: var(--muted); }
+      .availability::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--positive); }
+      .feature {
+        display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 22px;
+        background: var(--surface);
+      }
+      .feature-media { position: relative; width: 100%; aspect-ratio: 2; max-height: clamp(185px, 36vh, 295px); background: #100b08; }
+      .feature-media img, .project-image img { width: 100%; height: 100%; object-fit: cover; }
+      .feature-media img { position: absolute; inset: 0; object-position: center 60%; }
+      .feature-label {
+        position: absolute; top: 14px; right: 14px;
+        padding: 5px 10px; border: 1px solid #786057; border-radius: 999px;
+        background: #221813; color: #f5f1e9; font-size: 0.8125rem; font-weight: 500;
+      }
+      .feature-caption { padding: 18px 24px 8px; }
+      .feature-title, .project-meta, .project-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+      .feature-caption h2, .project-body h3 { font: 600 1.625rem/1.25 var(--sans); letter-spacing: -0.035em; }
+      .feature-caption p { margin-top: 8px; color: var(--muted); }
+      .feature-caption .text-link { margin-top: 2px; }
+      .feature-details { border-top: 1px solid var(--line); }
+      summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; list-style: none; font-size: 0.9375rem; font-weight: 500; cursor: pointer; }
+      summary::-webkit-details-marker { display: none; }
+      summary:hover { color: var(--accent); }
+      summary .icon { width: 18px; height: 18px; }
+      details[open] summary .icon { transform: rotate(45deg); }
+      .feature-details summary { padding: 10px 24px; }
+      .feature-details summary:focus-visible { outline-offset: -5px; }
+      .feature-details:not([open]) summary { border-radius: 0 0 20px 20px; }
+      .feature-story { padding: 4px 24px 12px; color: var(--muted); }
+      .feature-story p + p { margin-top: 12px; }
+      .feature-tech, .project-tech { color: var(--meta); font-size: 0.875rem; }
+      .currently {
+        display: grid; grid-template-columns: 110px 1fr; gap: 24px; align-items: baseline;
+        margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line);
+      }
+      .currently p { font-size: 0.9375rem; color: var(--muted); }
+      .section { padding-block: clamp(36px, 5vw, 64px); }
+      .work-section { border-top: 1px solid var(--line); padding-top: clamp(24px, 4vh, 44px); }
+      .section-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-bottom: 20px; }
+      .section h2 { font: 500 clamp(2.125rem, 3.5vw, 2.75rem)/1.12 var(--serif); letter-spacing: -0.035em; }
+      .section-heading .icon { transform: rotate(-90deg); }
+      .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+      .project-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+      .project-image { height: clamp(150px, 27vh, 220px); background: #100e0a; }
+      .project-body { padding: 22px 24px; }
+      .project-kind { color: var(--meta); font-size: 0.875rem; font-weight: 500; }
+      .project-body h3 { margin-block: 8px; }
+      .project-description { color: var(--muted); }
+      .project-tech { margin-top: 12px; }
+      .project-links { justify-content: flex-start; margin: 6px 0 -8px; gap: 0 24px; }
+      .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 5px; font-size: 0.8125rem; font-weight: 500; line-height: 1.4; white-space: nowrap; color: var(--positive); background: var(--positive-tint); }
+      .status::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+      .status-progress { color: var(--progress); background: var(--progress-tint); }
+      .editorial { display: grid; grid-template-columns: 0.72fr 1.6fr; gap: 88px; }
+      .writing-section { background: var(--writing-surface); }
+      .section-intro p { max-width: 30ch; margin-top: 18px; color: var(--muted); }
+      .section-intro .text-link { margin-top: 10px; }
+      .writing-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .writing-list li { border-bottom: 1px solid var(--line); }
+      .writing-link { display: grid; grid-template-columns: 28px 1fr 20px; align-items: baseline; gap: 20px; padding-block: 20px; }
+      .writing-number { color: var(--meta); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+      .writing-title { font: 600 1.375rem/1.35 var(--sans); letter-spacing: -0.025em; }
+      .writing-description { display: block; margin-top: 6px; color: var(--muted); font-size: 0.9375rem; }
+      .writing-link > .icon { align-self: center; color: var(--accent); }
+      .writing-link:hover .writing-title, .writing-link:focus-visible .writing-title { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+      .upcoming { margin-top: 16px; color: var(--muted); }
+      .upcoming summary { padding-right: 6px; }
+      .upcoming ul { margin: 8px 0 0; padding-left: 20px; line-height: 2; }
+      .about-lead { font-size: 1.25rem; }
+      .about-details { margin-top: 14px; max-width: 58ch; color: var(--muted); }
+      .contact { padding-bottom: 48px; }
+      .contact-panel {
+        --ink: #2b211a; --muted: #625344; --meta: #675441; --accent: #9f3d27; --button-ink: #fff;
+        display: flex; align-items: center; justify-content: space-between; gap: 40px;
+        padding: 44px 48px; border: 1px solid #d5c3ac; border-radius: 22px; color: var(--ink); background: #ede0cd;
+      }
+      .contact-panel h2 { max-width: 17ch; margin-top: 12px; font: 500 clamp(2rem, 3.4vw, 2.75rem)/1.15 var(--serif); letter-spacing: -0.035em; }
+      .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 100%; }
+      .contact-email { color: var(--muted); font-size: 0.9375rem; overflow-wrap: anywhere; }
+      footer { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
+      footer strong { color: var(--ink); font-weight: 600; margin-right: 12px; }
+      .footer-links { display: flex; gap: 26px; }
+      .footer-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+      .footer-links .icon { width: 15px; height: 15px; }
+      main:focus-visible { outline-offset: -4px; }
+      @media (max-width: 1100px) {
+        .container { width: calc(100% - 64px); }
+        .hero { gap: 40px; }
+        .hero-actions { gap: 18px; }
+        .project-body { padding: 18px 20px; }
+        .project-body h3 { font-size: 1.5rem; }
+        .editorial { gap: 48px; }
+      }
+      @media (max-width: 900px) {
+        .hero { gap: 28px; }
+        .lead { font-size: 1.0625rem; }
+        .feature-caption { padding: 16px 18px 6px; }
+        .feature-caption h2 { font-size: 1.4375rem; }
+        .feature-details summary, .feature-story { padding-inline: 18px; }
+        .project-grid { grid-template-columns: 1fr; }
+        .project-card { display: grid; grid-template-columns: 2fr 3fr; }
+        .project-image { position: relative; height: auto; }
+        .project-image img { position: absolute; inset: 0; }
+        .editorial { grid-template-columns: 0.7fr 1.3fr; gap: 36px; }
+        .contact-panel { padding: 36px; }
+      }
+      @media (max-width: 700px) {
+        :root { --nav-height: 3.75rem; }
+        .container { width: calc(100% - 40px); }
+        .nav-inner { width: calc(100% - 24px); gap: 10px; }
+        .brand { margin-right: 0; }
+        .brand-monogram { font-size: 23px; }
+        .brand-name { display: none; }
+        .nav-links { flex: 1; flex-wrap: wrap; align-self: stretch; gap: 0 4px; }
+        .nav-links a { flex: 1 0 auto; justify-content: center; min-height: 1.875rem; font-size: 0.875rem; }
+        .nav-links a:focus-visible { outline-offset: -3px; }
+        .hero { grid-template-columns: 1fr; padding-block: 28px; }
+        .hero-copy { padding-top: 0; }
+        .hero .eyebrow { margin-bottom: 14px; }
+        .wordmark { font-size: clamp(3.5rem, 16vw, 5rem); }
+        .lead, .hero-actions { margin-top: 18px; }
+        .availability { margin-top: 12px; }
+        .feature-media { max-height: 240px; }
+        .currently { grid-template-columns: 1fr; gap: 8px; padding-top: 20px; }
+        .section-heading { margin-bottom: 14px; }
+        .project-card { display: block; }
+        .project-image { height: clamp(130px, 40vw, 200px); }
+        .project-body { padding: 18px; }
+        .editorial { grid-template-columns: 1fr; gap: 18px; }
+        .section-intro p { max-width: 40ch; margin-top: 12px; }
+        .section-intro .text-link { margin-top: 4px; }
+        .writing-link { grid-template-columns: 20px 1fr 20px; gap: 12px; }
+        .writing-title { font-size: 1.25rem; }
+        .about-lead { font-size: 1.125rem; }
+        .contact { padding-bottom: 32px; }
+        .contact-panel { align-items: flex-start; flex-direction: column; gap: 22px; padding: 26px 22px; border-radius: 18px; }
+        footer { align-items: flex-start; flex-direction: column; padding-block: 20px; }
+        footer strong { display: block; }
+      }
+      @media (max-width: 380px) {
+        .nav-inner { width: calc(100% - 16px); gap: 8px; }
+        .brand-monogram { font-size: 21px; }
+        .hero-actions { gap: 14px; }
+        .button { padding-inline: 16px; }
+        .project-body, .feature-caption, .feature-details summary, .feature-story { padding-inline: 14px; }
+        .feature-caption h2 { font-size: 1.375rem; }
+        .project-links { column-gap: 16px; }
+        .project-meta, .feature-title { column-gap: 8px; }
+        .status { padding-inline: 6px; }
+      }
+      @media (max-width: 19rem) {
+        :root { --nav-height: 6rem; }
+        .nav-inner { flex-wrap: wrap; justify-content: space-between; gap: 0; }
+        .nav-links { display: grid; grid-template-columns: repeat(2, 1fr); }
+        .footer-links { flex-wrap: wrap; gap: 14px; }
+      }
       @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          animation-duration: 0.001ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.001ms !important;
-          scroll-behavior: auto !important;
-        }
+        .theme-toggle { transition: none; }
       }
     </style>
   </head>
   <body>
-    <div class="bg-layer" aria-hidden="true">
-      <div class="bg-blob bg-blob-1"></div>
-      <div class="bg-blob bg-blob-2"></div>
-    </div>
-    <div class="bg-radial" aria-hidden="true"></div>
-    <div class="bg-grain" aria-hidden="true"></div>
-
-    <a href="#main-content" class="skip-link">Skip to content</a>
-
-    <nav class="top-nav" aria-label="Top">
-      <a href="#main-content" class="nav-mark" aria-label="Daniel Cazares, home">DC</a>
-      <button
-        class="theme-toggle"
-        type="button"
-        aria-label="Switch to light mode"
-        title="Toggle theme"
-      >
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
-    </nav>
-
-    <main id="main-content">
-      <header class="hero">
-        <div class="hero-left">
-          <h1 class="wordmark">DANIEL CAZARES</h1>
-          <p class="lead">
-            Software engineer building distributed systems, graphics engines, and
-            occasionally writing Latin poetry about it.
-          </p>
-          <nav class="btn-row" aria-label="Primary links">
-            <a class="btn btn-primary" href="mailto:daniel@danielcazares.com">Email</a>
-            <a class="btn btn-ghost" href="https://github.com/danielchristiancazares">GitHub</a>
-          </nav>
-        </div>
-        <aside class="hero-right" aria-label="Current status">
-          <div class="status-label">
-            <span class="status-dot" aria-hidden="true"></span>
-            Currently
-          </div>
-          <p class="status-desc">
-            Writing a post-mortem on the Vulkan port. Exploring differential geometry
-            for the next iteration of NullPath. Sponsoring the Bevy game engine.
-          </p>
-          <div class="status-cta">Open to contracts</div>
-        </aside>
-        <a href="#work-heading" class="scroll-cue" aria-label="Scroll to Selected Work">
-          <span>Selected Work</span>
-          <svg class="scroll-cue-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></symbol>
+      <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" /></symbol>
+    </svg>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="top-nav">
+      <div class="container nav-inner">
+        <a class="brand" href="#main-content" aria-label="DC — Daniel Cazares, home">
+          <span class="brand-monogram">DC</span>
+          <span class="brand-name" aria-hidden="true">Daniel Cazares</span>
         </a>
-      </header>
-
-      <section aria-labelledby="work-heading">
-        <h2 id="work-heading">Selected Work</h2>
-        <div class="work-grid">
-          <article class="work-card">
-            <div class="card-media" data-media-type="image">
-              <img src="/spacecraft.webp" alt="FreeSpace Open Vulkan Backend — space combat scene rendered with the new Vulkan pipeline" loading="lazy" decoding="async" width="800" height="450">
-            </div>
-            <div class="work-head">
-              <svg class="work-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-              <h3 class="work-title">FreeSpace Open — Vulkan Backend</h3>
-              <span class="status-pill" data-status="shipped">Shipped</span>
-            </div>
-            <p class="work-desc">
-              Ground-up graphics backend port for a community-maintained space
-              combat engine. Month-long effort involving multiple rewrites, 48+
-              hypotheses tested, and systematic debugging of complex rendering
-              pipeline issues. Features TAA, GTAO, IBL, soft bloom, and particle
-              lighting.
-            </p>
-            <div class="tech-list">C++ · Vulkan · GLSL · CMake</div>
-          </article>
-
-          <article class="work-card">
-            <div class="card-media" data-media-type="image">
-              <img src="/blackhole.webp" alt="NullPath — photon trajectories rendered around a black hole" loading="lazy" decoding="async" width="800" height="450">
-            </div>
-            <div class="work-head">
-              <svg class="work-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-              <h3 class="work-title">NullPath</h3>
-              <span class="status-pill">In Progress</span>
-            </div>
-            <p class="work-desc">
-              CUDA/C++ null geodesic tracer for black hole visualization. Renders
-              photon trajectories through curved spacetime with bit-exact parity
-              targets between CPU and GPU implementations.
-            </p>
-            <div class="tech-list">C++ · CUDA · Differential Geometry</div>
-          </article>
-
-          <article class="work-card">
-            <div class="card-media" data-media-type="image">
-              <img src="/healthcare.webp" alt="Healthcare Claims Platform — distributed system architecture" loading="lazy" decoding="async" width="800" height="450">
-            </div>
-            <div class="work-head">
-              <svg class="work-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
-              <h3 class="work-title">Healthcare Claims Platform</h3>
-              <span class="status-pill" data-status="shipped">Shipped</span>
-            </div>
-            <p class="work-desc">
-              Distributed systems work in price transparency and regulatory
-              compliance. Kafka middleware, vendor API validation, load testing,
-              and resource scaling for high-throughput claims processing.
-            </p>
-            <div class="tech-list">Kafka · Distributed Systems · Infrastructure</div>
-          </article>
-        </div>
-      </section>
-
-      <section aria-labelledby="writing-heading">
-        <h2 id="writing-heading">Writing &amp; Creative</h2>
-        <ul class="writing-list">
-          <li>
-            <a href="/architecture.html" class="writing-item" data-state="published">
-              <span class="writing-title">Type-Driven Design in Rust</span>
-              <span class="writing-tag">philosophy</span>
-              <span class="writing-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="/ifa-spec.html" class="writing-item" data-state="published">
-              <span class="writing-title">IFA Specification</span>
-              <span class="writing-tag">spec</span>
-              <span class="writing-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a href="/llm-learnings.html" class="writing-item" data-state="published">
-              <span class="writing-title">LLM Learnings</span>
-              <span class="writing-tag">notes</span>
-              <span class="writing-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <div class="writing-item" data-state="coming-soon" aria-disabled="true">
-              <span class="writing-title">On the Vulkan Port: A Post-Mortem</span>
-              <span class="writing-tag">Coming Soon</span>
-              <span class="writing-arrow" aria-hidden="true"></span>
-            </div>
-          </li>
-          <li>
-            <div class="writing-item" data-state="coming-soon" aria-disabled="true">
-              <span class="writing-title">Mathematical Noir</span>
-              <span class="writing-tag">Coming Soon</span>
-              <span class="writing-arrow" aria-hidden="true"></span>
-            </div>
-          </li>
-          <li>
-            <div class="writing-item" data-state="coming-soon" aria-disabled="true">
-              <span class="writing-title">Programming Philosophy in Latin</span>
-              <span class="writing-tag">Coming Soon</span>
-              <span class="writing-arrow" aria-hidden="true"></span>
-            </div>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="music-heading">
-        <h2 id="music-heading">Music Production</h2>
-        <div class="chip-row">
-          <span class="chip">Ableton</span>
-          <span class="chip">Suno</span>
-        </div>
-        <div class="music-embed"></div>
-      </section>
-
-      <section aria-labelledby="interests-heading">
-        <h2 id="interests-heading">Interests</h2>
-        <ul class="interest-list">
-          <li class="chip">Medieval Christianity circa 1400 AD.</li>
-          <li class="chip">World War II history.</li>
-          <li class="chip">Latin study.</li>
-          <li class="chip">The Bevy game engine (sponsor).</li>
-          <li class="chip">Graphics programming pipelines.</li>
-          <li class="chip">Making invalid states unrepresentable.</li>
-        </ul>
-      </section>
-
-      <footer>
-        <div>Building things that matter.</div>
-        <nav class="footer-links" aria-label="Footer links">
-          <a class="footer-link" href="mailto:daniel@danielcazares.com">Email</a>
-          <a class="footer-link" href="https://github.com/danielchristiancazares">GitHub</a>
-          <a class="footer-link" href="/rss.xml">RSS</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#work-heading">Work</a>
+          <a href="#writing-heading">Writing</a>
+          <a href="#music-heading">Music</a>
+          <a href="#contact-heading">Contact</a>
         </nav>
-      </footer>
+        <button class="theme-toggle" type="button" aria-label="Dark mode">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#sun" /></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#moon" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <div class="container hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Software engineer</p>
+          <h1 class="wordmark"><span>Daniel</span> <span>Cazares<span class="period">.</span></span></h1>
+          <p class="lead">I build graphics engines and distributed systems. Sometimes, I write Latin poetry about them.</p>
+          <div class="hero-actions">
+            <a class="button" href="#work-heading">See my work <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg></a>
+            <a class="text-link" href="mailto:daniel@danielcazares.com">Email me <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+          </div>
+          <p class="availability">Open to contracts</p>
+        </div>
+        <article class="feature" id="freespace" aria-labelledby="feature-heading" tabindex="-1">
+          <div class="feature-media">
+            <img src="/spacecraft.webp" alt="A spacecraft flying toward a star in a red nebula" width="800" height="450" fetchpriority="high" decoding="async" />
+            <span class="feature-label">Featured project</span>
+          </div>
+          <div class="feature-caption">
+            <div class="feature-title">
+              <h2 id="feature-heading">FreeSpace Open</h2>
+              <span class="status">Shipped</span>
+            </div>
+            <p>I built a Vulkan renderer for this space combat engine. Temporal anti-aliasing smooths edges in motion.</p>
+            <a class="text-link" href="https://github.com/danielchristiancazares/freespace2/tree/main/code/graphics/vulkan">Vulkan source on GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+          </div>
+          <details class="feature-details">
+            <summary>Inside the renderer <svg class="icon" aria-hidden="true"><use href="#plus" /></svg></summary>
+            <div class="feature-story">
+              <p>The FreeSpace community maintains the engine. I wrote its Vulkan backend from scratch. Over a month, I tested at least 48 hypotheses and rewrote parts of the rendering pipeline several times to track down visual bugs.</p>
+              <p>The renderer also supports image-based lighting, ambient occlusion, soft bloom, and particle lighting.</p>
+              <p class="feature-tech">C++ · Vulkan · GLSL · CMake</p>
+              <a class="text-link" href="https://github.com/danielchristiancazares/freespace2/blob/main/docs/VULKAN_ARCHITECTURE_OVERVIEW.md">Read about the renderer’s architecture <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+            </div>
+          </details>
+        </article>
+      </div>
+
+      <section class="container section work-section" aria-labelledby="work-heading">
+        <div class="section-heading">
+          <h2 id="work-heading" tabindex="-1">Selected work</h2>
+          <a class="text-link" href="#freespace">FreeSpace Open <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg></a>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" aria-labelledby="nullpath-heading">
+            <div class="project-image">
+              <img src="/blackhole.webp" alt="Light bending around a black hole and its glowing accretion disk" width="800" height="450" loading="lazy" decoding="async" fetchpriority="low" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-kind">Scientific computing</span>
+                <span class="status status-progress">In progress</span>
+              </div>
+              <h3 id="nullpath-heading">NullPath</h3>
+              <p class="project-description">I built a tracer that renders black holes by following photons through curved spacetime. I’m working toward CPU and GPU results that match bit for bit.</p>
+              <p class="project-tech">C++ · CUDA · Differential geometry</p>
+              <div class="project-links">
+                <a class="text-link" href="https://github.com/danielchristiancazares/nullpath">NullPath on GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+                <a class="text-link" href="https://github.com/danielchristiancazares/nullpath#quickstart" aria-label="Demo instructions for NullPath">Demo instructions <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card" aria-labelledby="claims-heading">
+            <div class="project-image">
+              <img src="/healthcare.webp" alt="Data streams converge, then branch through several processing nodes" width="800" height="450" loading="lazy" decoding="async" fetchpriority="low" />
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-kind">Distributed systems</span>
+                <span class="status">Shipped</span>
+              </div>
+              <h3 id="claims-heading">Healthcare claims platform</h3>
+              <p class="project-description">I helped build a platform that processes large volumes of claims for price transparency and regulatory compliance. I worked on Kafka middleware, validated vendor APIs, and tested the system under load.</p>
+              <p class="project-tech">Kafka · Load testing · Resource scaling</p>
+            </div>
+          </article>
+        </div>
+        <aside class="currently" aria-label="Current work">
+          <span class="eyebrow">Currently</span>
+          <p>I’m writing about the Vulkan port and exploring differential geometry for NullPath.</p>
+        </aside>
+      </section>
+
+      <section class="section writing-section" aria-labelledby="writing-heading">
+        <div class="container editorial">
+          <div class="section-intro">
+            <h2 id="writing-heading" tabindex="-1">Writing</h2>
+            <p>Notes on software design and working with language models.</p>
+            <a class="text-link" href="/rss.xml">Subscribe via RSS <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg></a>
+          </div>
+          <div>
+            <ol class="writing-list">
+              <li>
+                <a class="writing-link" href="/architecture.html">
+                  <span class="writing-number" aria-hidden="true">01</span>
+                  <span>
+                    <span class="writing-title">Type-Driven Design in Rust</span>
+                    <span class="writing-description">Use Rust’s type system to make invalid states unrepresentable.</span>
+                  </span>
+                  <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg>
+                </a>
+              </li>
+              <li>
+                <a class="writing-link" href="/ifa-spec.html">
+                  <span class="writing-number" aria-hidden="true">02</span>
+                  <span>
+                    <span class="writing-title">Invariant-First Architecture</span>
+                    <span class="writing-description">The full specification covers ownership, state transitions, and validation at system boundaries.</span>
+                  </span>
+                  <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg>
+                </a>
+              </li>
+              <li>
+                <a class="writing-link" href="/llm-learnings.html">
+                  <span class="writing-number" aria-hidden="true">03</span>
+                  <span>
+                    <span class="writing-title">What I’ve Learned About LLMs</span>
+                    <span class="writing-description">How I structure prompts, manage context, and check whether a model fixed a bug.</span>
+                  </span>
+                  <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg>
+                </a>
+              </li>
+            </ol>
+            <details class="upcoming">
+              <summary>3 pieces in progress <svg class="icon" aria-hidden="true"><use href="#plus" /></svg></summary>
+              <ul>
+                <li>On the Vulkan Port: A Post-Mortem</li>
+                <li>Mathematical Noir</li>
+                <li>Programming Philosophy in Latin</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="container section editorial" id="about-heading" aria-labelledby="music-heading">
+        <h2 id="music-heading" tabindex="-1">Music &amp; interests</h2>
+        <div>
+          <p class="about-lead">I make music in Ableton and experiment with Suno.</p>
+          <p class="about-details" id="interests-heading">I study Latin, medieval Christianity around 1400, and World War II history. I also sponsor the Bevy game engine.</p>
+        </div>
+      </section>
+
+      <section class="container contact" aria-labelledby="contact-label">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow" id="contact-label">Contact</p>
+            <h2 id="contact-heading" tabindex="-1">Tell me what you’re building.</h2>
+          </div>
+          <div class="contact-actions">
+            <a class="button" href="mailto:daniel@danielcazares.com">Email me <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+            <span class="contact-email">daniel@danielcazares.com</span>
+          </div>
+        </div>
+      </section>
     </main>
-
-    <script>
-      (function () {
-        const toggle = document.querySelector('.theme-toggle');
-        const html = document.documentElement;
-
-        function applyTheme(theme) {
-          if (theme === 'light') {
-            html.setAttribute('data-theme', 'light');
-          } else {
-            html.removeAttribute('data-theme');
-          }
-          toggle.setAttribute('aria-label',
-            theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
-        }
-
-        var initial = html.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-        applyTheme(initial);
-
-        toggle.addEventListener('click', function () {
-          const current = html.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-          const next = current === 'light' ? 'dark' : 'light';
-          applyTheme(next);
-          localStorage.setItem('theme', next);
-        });
-
-        // Subtle 3D tilt on work cards (respects reduced motion)
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!prefersReduced) {
-          document.querySelectorAll('.work-card').forEach((card) => {
-            card.addEventListener('mousemove', (e) => {
-              const rect = card.getBoundingClientRect();
-              const x = e.clientX - rect.left;
-              const y = e.clientY - rect.top;
-              const cx = rect.width / 2;
-              const cy = rect.height / 2;
-              const rx = ((y - cy) / cy) * -1.2;
-              const ry = ((x - cx) / cx) * 1.2;
-              card.style.transform =
-                `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
-            });
-            card.addEventListener('mouseleave', () => {
-              card.style.transform = '';
-            });
-          });
-        }
-      })();
-    </script>
+    <footer class="container">
+      <p><strong>Daniel Cazares</strong> Building things that matter.</p>
+      <nav class="footer-links" aria-label="Elsewhere">
+        <a href="mailto:daniel@danielcazares.com">Email <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+        <a href="https://github.com/danielchristiancazares">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
+        <a href="/rss.xml">RSS <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg></a>
+      </nav>
+    </footer>
   </body>
 </html>

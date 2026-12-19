@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Writing by Daniel Cazares</title>
+    <link>https://danielcazares.com/#writing-heading</link>
+    <description>Notes on software design and working with language models.</description>
+    <language>en</language>
+    <atom:link href="https://danielcazares.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Type-Driven Design in Rust</title>
+      <link>https://danielcazares.com/architecture.html</link>
+      <guid>https://danielcazares.com/architecture.html</guid>
+      <description>Use Rust’s type system to make invalid states unrepresentable.</description>
+    </item>
+    <item>
+      <title>Invariant-First Architecture</title>
+      <link>https://danielcazares.com/ifa-spec.html</link>
+      <guid>https://danielcazares.com/ifa-spec.html</guid>
+      <description>The full specification covers ownership, state transitions, and validation at system boundaries.</description>
+    </item>
+    <item>
+      <title>What I’ve Learned About LLMs</title>
+      <link>https://danielcazares.com/llm-learnings.html</link>
+      <guid>https://danielcazares.com/llm-learnings.html</guid>
+      <description>How I structure prompts, manage context, and check whether a model fixed a bug.</description>
+    </item>
+  </channel>
+</rss>
