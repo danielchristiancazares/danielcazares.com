@@ -192,6 +192,11 @@
       .project-description { color: var(--muted); }
       .project-tech { margin-top: 12px; }
       .project-links { justify-content: flex-start; margin: 6px 0 -8px; gap: 0 24px; }
+      .project-row {
+        grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 2.5fr auto;
+        align-items: center; gap: 32px; padding: 22px 24px;
+      }
+      .project-row .text-link { justify-self: start; }
       .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 5px; font-size: 0.8125rem; font-weight: 500; line-height: 1.4; white-space: nowrap; color: var(--positive); background: var(--positive-tint); }
       .status::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
       .status-progress { color: var(--progress); background: var(--progress-tint); }
@@ -263,6 +268,7 @@
         .project-card { display: grid; grid-template-columns: 2fr 3fr; }
         .project-card header { grid-column: 1 / -1; }
         .project-image { aspect-ratio: auto; }
+        .project-row { grid-template-columns: 1fr 2.5fr auto; gap: 18px; padding: 18px 20px; }
         .editorial { grid-template-columns: 0.7fr 1.3fr; gap: 36px; }
         .contact-panel { padding: 36px; }
       }
@@ -288,6 +294,7 @@
         .project-card { display: block; }
         .project-card header, .project-body { padding: 14px 18px; }
         .project-image { aspect-ratio: 2; }
+        .project-row { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 14px 18px; }
         .editorial { grid-template-columns: 1fr; gap: 18px; }
         .section-intro p { max-width: 40ch; margin-top: 12px; }
         .section-intro .text-link { margin-top: 4px; }
@@ -305,6 +312,7 @@
         .hero-actions { gap: 14px; }
         .button { padding-inline: 16px; }
         .project-card header, .project-body, .feature-caption, .feature-details summary, .feature-story { padding-inline: 14px; }
+        .project-row { padding-inline: 14px; }
         .feature-caption h2 { font-size: 1.375rem; }
         .project-links { column-gap: 16px; }
         .project-meta, .feature-title { column-gap: 8px; }
@@ -430,6 +438,17 @@
               <p class="project-description">I helped build a platform that processes large volumes of claims for price transparency and regulatory compliance. I worked on Kafka middleware, validated vendor APIs, and tested the system under load.</p>
               <p class="project-tech">Kafka · Load testing · Resource scaling</p>
             </div>
+          </article>
+          <article class="project-card project-row" aria-labelledby="last-light-heading">
+            <div>
+              <span class="project-kind">Browser game</span>
+              <h3 id="last-light-heading">Last Light</h3>
+            </div>
+            <div>
+              <p class="project-description">You start alone in a district overrun by zombies. Scavenge supplies and recruit survivors who grow food, build shelters, and stand guard.</p>
+              <p class="project-tech">JavaScript · Three.js · WebGL 2</p>
+            </div>
+            <a class="text-link" href="https://lastlight.danielcazares.com">Play Last Light <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
           </article>
         </div>
         <aside class="currently" aria-label="Current work">
