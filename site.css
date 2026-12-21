@@ -1,0 +1,134 @@
+/* Shared by the homepage and the articles: type, color, links, header. */
+
+@font-face {
+  font-family: "STIX Two";
+  src: url("/fonts/stix-two.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STIX Two";
+  src: url("/fonts/stix-two-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+/* Keep the same line breaks while the text font loads. */
+@font-face {
+  font-family: "STIX Two fallback";
+  src: local("Times New Roman"), local("Times");
+  size-adjust: 106%;
+}
+
+/* Light is the negative: ink on paper. Dark is the positive: light on black. */
+:root {
+  color-scheme: light;
+  --paper: #f4f5f4;
+  --shade: #e7e9e8;
+  --ink: #101214;
+  --muted: #54595d;
+  --toward: #1b3fd6;
+  --away: #b3231a;
+  --hole: #101214;
+  --gutter: clamp(20px, 4.5vw, 72px);
+  --serif: "STIX Two", "STIX Two fallback", serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0b0c0e;
+  --shade: #191b1e;
+  --ink: #eceeed;
+  --muted: #a3a8ac;
+  --toward: #97abff;
+  --away: #ff8d7c;
+  --hole: #0b0c0e;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 24px; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.1875rem/1.5 var(--serif);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p, figure, pre { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+img, svg, canvas { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+/* A link you haven't opened is blueshifted. One you've left is redshifted. */
+a { color: var(--toward); text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+a:visited { color: var(--away); }
+a:hover { text-decoration-thickness: 2px; }
+
+::selection { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--toward); outline-offset: 4px; }
+main:focus, h2:focus { outline: none; }
+
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  background: var(--ink);
+  transform: translateY(-200%);
+}
+.skip-link, .skip-link:visited { color: var(--paper); }
+.skip-link:focus { transform: none; }
+
+.site-head {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 32px);
+  min-height: 72px;
+  padding-inline: var(--gutter);
+}
+.site-name { margin-right: auto; font-size: 1.3125rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap; }
+.site-head a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration-color: transparent; }
+.site-head a:hover { text-decoration-color: currentColor; }
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-right: -11px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.theme-toggle:not([aria-pressed]) { visibility: hidden; }
+.theme-toggle svg { width: 22px; height: 22px; }
+
+@media (max-width: 600px) {
+  body { font-size: 1.125rem; }
+  .site-head { min-height: 60px; gap: 13px; font-size: 1.0625rem; }
+  .site-name { font-size: 1.125rem; }
+}
+@media (max-width: 359px) {
+  .site-head { gap: 8px; font-size: 0.875rem; }
+  .site-name { font-size: 0.9375rem; }
+  .theme-toggle { margin-left: -8px; }
+}

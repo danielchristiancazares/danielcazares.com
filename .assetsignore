@@ -1,0 +1,5 @@
+# Repository files that should not be published with the site.
+CLAUDE.md
+CHANGELOG.md
+wrangler.json
+design.html

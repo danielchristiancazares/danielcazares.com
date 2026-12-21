@@ -4,539 +4,271 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Daniel Cazares — Software Engineer</title>
-    <meta name="description" content="Software engineer building distributed systems, graphics engines, and occasionally writing Latin poetry. Work includes Vulkan backends, CUDA ray tracers, and healthcare infrastructure." />
+    <meta name="description" content="Software engineer building graphics engines and distributed systems, and occasionally writing Latin poetry. Work includes a Vulkan renderer, a CUDA black hole tracer, a browser game, and healthcare infrastructure." />
     <meta name="author" content="Daniel Cazares" />
-    <meta name="theme-color" content="#151412" />
+    <meta name="theme-color" content="#f4f5f4" />
     <link rel="canonical" href="https://danielcazares.com/" />
     <meta property="og:title" content="Daniel Cazares — Software Engineer" />
-    <meta property="og:description" content="Graphics engines. Distributed systems. A little Latin poetry along the way." />
+    <meta property="og:description" content="I build graphics engines and distributed systems. Sometimes, I write Latin poetry about them." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://danielcazares.com/" />
-    <meta property="og:image" content="https://danielcazares.com/spacecraft.webp" />
+    <meta property="og:image" content="https://danielcazares.com/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A black hole and its glowing disk, drawn in white dots on black" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Daniel Cazares — Software Engineer" />
-    <meta name="twitter:description" content="Graphics engines. Distributed systems. A little Latin poetry along the way." />
-    <meta name="twitter:image" content="https://danielcazares.com/spacecraft.webp" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Writing by Daniel Cazares" href="/rss.xml" />
-    <link rel="preload" href="/spacecraft.webp" as="image" fetchpriority="high" />
-    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/stix-two.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/theme.js"></script>
-    <link rel="stylesheet" href="/fonts.css" />
+    <link rel="stylesheet" href="/site.css" />
     <style>
-      :root {
-        color-scheme: dark;
-        --paper: #151412;
-        --ink: #f5f1e9;
-        --muted: #bcb6ad;
-        --meta: #aaa399;
-        --accent: #f08d70;
-        --button-ink: #21150f;
-        --surface: #1d1b18;
-        --surface-hover: #25221e;
-        --writing-surface: #211f1b;
-        --line: #34302b;
-        --nav-height: 4rem;
-        --positive: #bad2b0;
-        --positive-tint: #263024;
-        --progress: #e5c184;
-        --progress-tint: #342b1e;
-        --serif: "Fraunces", "Fraunces fallback", serif;
-        --sans: "Space Grotesk", "Space Grotesk fallback", sans-serif;
+      .statement {
+        padding: clamp(20px, 4vh, 44px) var(--gutter) clamp(8px, 2vh, 20px);
+        font-size: clamp(2rem, 3.9vw, 3.5rem);
+        line-height: 1.1;
+        letter-spacing: -0.022em;
       }
-      [data-theme="light"] {
-        color-scheme: light;
-        --paper: #faf8f4;
-        --ink: #27251f;
-        --muted: #605b53;
-        --meta: #685f56;
-        --accent: #b5432a;
-        --button-ink: #ffffff;
-        --surface: #f1eee7;
-        --surface-hover: #e9e5dd;
-        --writing-surface: #f0ece4;
-        --line: #dcd7ce;
-        --positive: #3c6436;
-        --positive-tint: #e3eadb;
-        --progress: #7b581d;
-        --progress-tint: #eee4cf;
-      }
-      *, *::before, *::after { box-sizing: border-box; }
-      html { scroll-padding-top: calc(var(--nav-height) + 1.25rem); }
-      body {
-        margin: 0;
-        background: var(--paper);
+      .statement span { display: block; }
+
+      .plate { position: relative; overflow: hidden; }
+      .plate canvas {
+        width: 100%;
+        height: clamp(250px, 48vh, 560px);
         color: var(--ink);
-        font: 400 1rem/1.6 var(--sans);
-        -webkit-font-smoothing: antialiased;
+        cursor: crosshair;
+        touch-action: pan-y;
       }
-      h1, h2, h3, p, figure { margin: 0; }
-      a { color: inherit; text-decoration: none; }
-      button { font: inherit; }
-      img { display: block; max-width: 100%; }
-      svg { flex: none; }
-      ::selection { background: var(--accent); color: var(--button-ink); }
-      :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-      h2[tabindex] { width: fit-content; }
-      .container { width: min(1200px, calc(100% - 96px)); margin-inline: auto; }
-      .icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-      .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
-      .skip-link {
-        position: fixed; z-index: 100; top: 12px; left: 12px;
-        padding: 12px 20px; border-radius: 8px;
-        background: var(--ink); color: var(--paper);
-        transform: translateY(-150%);
+      .plate canvas:focus-visible { outline-offset: -4px; }
+      #plate-mark {
+        position: absolute;
+        top: -9px;
+        left: -9px;
+        width: 18px;
+        height: 18px;
+        border: 2px solid;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px var(--paper);
+        pointer-events: none;
       }
-      .skip-link:focus { transform: translateY(0); }
-      .top-nav {
-        position: sticky; top: 0; z-index: 50;
-        background: var(--paper); border-bottom: 1px solid var(--line);
+      .plate img { width: 100%; height: clamp(250px, 50vh, 560px); object-fit: cover; }
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        column-gap: clamp(20px, 2.4vw, 40px);
+        padding-inline: var(--gutter);
       }
-      .nav-inner { min-height: var(--nav-height); display: flex; align-items: center; gap: 32px; }
-      .brand { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; margin-right: auto; }
-      .brand-monogram { font: 700 26px/1 var(--serif); letter-spacing: -0.07em; }
-      .brand-name { font-size: 0.875rem; font-weight: 500; }
-      .nav-links { display: flex; gap: 28px; }
-      .nav-links a { display: flex; align-items: center; min-height: 44px; font-size: 0.9375rem; font-weight: 500; }
-      .nav-links a:hover, .footer-links a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-      .theme-toggle {
-        flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center;
-        border: 1px solid var(--line); border-radius: 50%; cursor: pointer;
-        background: transparent; color: var(--ink); transition: background 180ms ease;
+      .row + .row, .row + .shot { margin-top: clamp(72px, 8.6vw, 124px); }
+      .trace + .row { margin-top: clamp(44px, 5vw, 72px); }
+      .shot + .row { margin-top: 28px; }
+
+      h2 { font-size: clamp(2rem, 3.1vw, 2.75rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; }
+      .prose { max-width: 35em; }
+      .prose > * + * { margin-top: 0.85em; }
+      .made, .writing li p { color: var(--muted); }
+      .links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+      .links a { display: inline-flex; align-items: center; min-height: 32px; }
+
+      .trace { align-items: center; padding-top: 8px; }
+      .trace svg { grid-column: 1 / span 6; width: 100%; height: auto; }
+      .trace text { --size: 2.2px; fill: var(--muted); font: italic calc(var(--size) * var(--zoom, 1)) var(--serif); }
+      .trace .hole { fill: var(--hole); stroke: var(--ink); stroke-width: 1.5; }
+      .reading { grid-column: 7 / -1; }
+      #reading { display: block; min-height: 5.4em; font-size: 1.3125rem; line-height: 1.38; }
+      .tilt { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+      .tilt input { flex: 0 1 240px; min-width: 0; height: 32px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+      .tilt output { font-variant-numeric: lining-nums tabular-nums; }
+      .invert {
+        padding: 0;
+        border: 0;
+        background: none;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.16em;
+        cursor: pointer;
       }
-      .theme-toggle:not([aria-pressed]) { visibility: hidden; }
-      .theme-toggle:hover { background: var(--surface-hover); }
-      .theme-toggle .icon { grid-area: 1 / 1; }
-      .icon-moon, [data-theme="light"] .icon-sun { display: none; }
-      [data-theme="light"] .icon-moon { display: block; }
-      .hero {
-        display: grid; grid-template-columns: 1fr 1.05fr; align-items: start;
-        gap: 64px; padding-block: clamp(28px, 5vh, 56px);
+      .invert:hover { text-decoration-thickness: 2px; }
+      /* theme.js sets the theme, so without one there are no scripts. */
+      html:not([data-theme]) :is(.needs-plate, #plate) { display: none; }
+
+      .freespace .prose { grid-column: 1 / span 6; }
+      .freespace figure { grid-column: 7 / -1; align-self: end; }
+      pre {
+        overflow-x: auto;
+        padding: clamp(18px, 2vw, 28px);
+        background: var(--shade);
+        font: 400 0.875rem/1.65 var(--mono);
       }
-      .hero > *, .project-grid > *, .editorial > * { min-width: 0; }
-      .hero-copy { padding-top: 10px; }
-      .eyebrow { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--meta); }
-      .hero .eyebrow { color: var(--accent); margin-bottom: 18px; }
-      .wordmark { font: 500 clamp(3.875rem, 7.8vw, 6.125rem)/0.98 var(--serif); letter-spacing: -0.055em; }
-      .wordmark > span { display: block; }
-      .wordmark .period { color: var(--accent); }
-      .lead { max-width: 26em; margin-top: 22px; font-size: 1.125rem; color: var(--muted); }
-      .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 24px; }
-      .button {
-        display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-        min-height: 48px; padding: 12px 21px; border: 1px solid transparent; border-radius: 999px;
-        background: var(--accent); color: var(--button-ink); font-size: 0.9375rem; font-weight: 600;
+      pre b { font-weight: 400; text-decoration: underline 2px; text-underline-offset: 4px; }
+      pre i { font-style: normal; text-decoration: underline dotted 2px; text-underline-offset: 4px; }
+      figcaption { margin-top: 10px; color: var(--muted); font-size: 1rem; }
+
+      .shot { display: block; background: #16211c; }
+      .shot img { width: 100%; height: auto; max-height: 92vh; object-fit: cover; }
+      :is(.nullpath, .lastlight, .claims, .writing, .music) { align-items: baseline; }
+      :is(.nullpath, .lastlight, .claims, .writing, .music) h2 { grid-column: 1 / span 6; }
+      :is(.nullpath, .lastlight, .claims, .music) .prose { grid-column: 7 / -1; }
+
+      .writing ul { list-style: none; grid-column: 7 / -1; margin: 0; padding: 0; }
+      .writing li + li { margin-top: 26px; }
+      .writing li a { font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.01em; }
+      .writing li p { max-width: 34em; margin-top: 4px; }
+      .writing .coming { grid-column: 7 / -1; max-width: 34em; margin-top: 36px; }
+
+      .contact { padding-bottom: clamp(56px, 8vw, 112px); }
+      .contact h2 { grid-column: 1 / -1; font-size: clamp(2.25rem, 6.2vw, 5.5rem); letter-spacing: -0.03em; }
+      .contact p { grid-column: 1 / -1; margin-top: 24px; font-size: clamp(1.1875rem, 1.9vw, 1.625rem); }
+      .contact a { overflow-wrap: anywhere; }
+
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 32px;
+        padding: 0 var(--gutter) 32px;
+        color: var(--muted);
+        font-size: 1rem;
       }
-      .button:hover { text-decoration: underline; text-underline-offset: 4px; }
-      .button .icon { width: 17px; height: 17px; }
-      .text-link {
-        display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
-        color: var(--accent); font-size: 0.875rem; font-weight: 600;
-        text-decoration: underline; text-underline-offset: 4px;
+
+      @media (max-width: 1000px) {
+        .freespace .prose, .freespace figure { grid-column: 1 / -1; }
+        .freespace figure { margin-top: 36px; }
+        .trace text { --size: 3.2px; }
+        .tilt { flex-wrap: wrap; justify-content: space-between; row-gap: 0; }
+        .tilt input { order: 1; flex: 1 0 100%; }
       }
-      .text-link:hover { color: var(--ink); }
-      .text-link .icon { width: 16px; height: 16px; }
-      .availability { display: flex; align-items: center; gap: 9px; margin-top: 18px; font-size: 0.875rem; color: var(--muted); }
-      .availability::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--positive); }
-      .feature {
-        display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 22px;
-        background: var(--surface);
-      }
-      .feature-media {
-        position: relative; margin: 10px 10px 0; overflow: hidden; border-radius: 13px;
-        aspect-ratio: 2; max-height: clamp(185px, 36vh, 295px); background: #100b08;
-      }
-      .feature-media img, .project-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-      .feature-media img { object-position: center 60%; }
-      .feature-label {
-        position: absolute; top: 14px; right: 14px;
-        padding: 5px 10px; border: 1px solid #786057; border-radius: 999px;
-        background: #221813; color: #f5f1e9; font-size: 0.8125rem; font-weight: 500;
-      }
-      .feature-caption { padding: 18px 24px 8px; }
-      .feature-title, .project-meta, .project-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
-      .feature-caption h2, .project-card h3 { font: 600 1.625rem/1.25 var(--sans); letter-spacing: -0.035em; }
-      .feature-caption p { margin-top: 8px; color: var(--muted); }
-      .feature-caption .text-link { margin-top: 2px; }
-      .feature-details { border-top: 1px solid var(--line); }
-      summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 46px; list-style: none; font-size: 0.9375rem; font-weight: 500; cursor: pointer; }
-      summary::-webkit-details-marker { display: none; }
-      summary:hover { color: var(--accent); }
-      summary .icon { width: 18px; height: 18px; }
-      details[open] summary .icon { transform: rotate(45deg); }
-      .feature-details summary { padding: 10px 24px; }
-      .feature-details summary:is(:hover, :focus-visible) { background: var(--surface-hover); color: var(--accent); }
-      .feature-details summary:focus-visible { outline-offset: -5px; }
-      .feature-details:not([open]) summary { border-radius: 0 0 20px 20px; }
-      .feature-story { padding: 4px 24px 12px; color: var(--muted); }
-      .feature-story p + p { margin-top: 12px; }
-      .feature-tech, .project-tech { color: var(--meta); font-size: 0.875rem; }
-      .currently {
-        display: grid; grid-template-columns: 110px 1fr; gap: 24px; align-items: baseline;
-        margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line);
-      }
-      .currently p { font-size: 0.9375rem; color: var(--muted); }
-      .section { padding-block: clamp(36px, 5vw, 64px); }
-      .work-section { border-top: 1px solid var(--line); padding-top: clamp(24px, 4vh, 44px); }
-      .section-heading { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-bottom: 20px; }
-      .section h2 { font: 500 clamp(2.125rem, 3.5vw, 2.75rem)/1.12 var(--serif); letter-spacing: -0.035em; }
-      .section-heading .icon { transform: rotate(-90deg); }
-      .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-      .project-card { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
-      .project-card header { padding: 16px 24px; }
-      .project-image { position: relative; aspect-ratio: 2.16; background: #100e0a; }
-      .project-body { padding: 16px 24px 20px; }
-      .project-kind { color: var(--meta); font-size: 0.875rem; font-weight: 500; }
-      .project-card h3 { margin-top: 4px; }
-      .project-description { color: var(--muted); }
-      .project-tech { margin-top: 12px; }
-      .project-links { justify-content: flex-start; margin: 6px 0 -8px; gap: 0 24px; }
-      .project-row {
-        grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 2.5fr auto;
-        align-items: center; gap: 32px; padding: 22px 24px;
-      }
-      .project-row .text-link { justify-self: start; }
-      .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 5px; font-size: 0.8125rem; font-weight: 500; line-height: 1.4; white-space: nowrap; color: var(--positive); background: var(--positive-tint); }
-      .status::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
-      .status-progress { color: var(--progress); background: var(--progress-tint); }
-      .editorial { display: grid; grid-template-columns: 0.72fr 1.6fr; gap: 88px; }
-      .writing-section { background: var(--writing-surface); }
-      [data-theme="light"] .writing-section,
-      [data-theme="light"] .feature-details { --accent: #9f3d27; }
-      .section-intro p { max-width: 30ch; margin-top: 18px; color: var(--muted); }
-      .section-intro .text-link { margin-top: 10px; }
-      .writing-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-      .writing-list li { border-bottom: 1px solid var(--line); }
-      .writing-link {
-        display: grid; grid-template-columns: 28px 1fr 20px; align-items: baseline; gap: 20px;
-        margin-inline: -10px; padding: 20px 10px; border-radius: 8px;
-      }
-      .writing-number { color: var(--meta); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
-      .writing-title { font: 600 1.375rem/1.35 var(--sans); letter-spacing: -0.025em; }
-      .writing-description { display: block; margin-top: 6px; color: var(--muted); font-size: 0.9375rem; }
-      .writing-link > .icon { align-self: center; color: var(--accent); }
-      .writing-link:is(:hover, :focus-visible) {
-        background: color-mix(in srgb, var(--accent) 9%, var(--writing-surface));
-      }
-      .writing-link:is(:hover, :focus-visible) .writing-title { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-      .upcoming { margin-top: 16px; color: var(--muted); }
-      .upcoming summary { padding-right: 6px; }
-      .upcoming ul { margin: 8px 0 0; padding-left: 20px; line-height: 2; }
-      .about-lead { font-size: 1.25rem; }
-      .about-details { margin-top: 14px; max-width: 58ch; color: var(--muted); }
-      .contact { padding-bottom: 48px; }
-      .contact-panel {
-        --meta: var(--accent);
-        display: flex; align-items: center; justify-content: space-between; gap: 40px;
-        padding: 44px 48px; border: 1px solid #563a30; border-radius: 22px; background: #30221d;
-      }
-      [data-theme="light"] .contact-panel {
-        --ink: #2b211a; --muted: #625344; --meta: #675441; --accent: #9f3d27;
-        color: var(--ink); background: #ede0cd; border-color: #d5c3ac;
-      }
-      .contact-panel h2 { max-width: 17ch; margin-top: 12px; font: 500 clamp(2rem, 3.4vw, 2.75rem)/1.15 var(--serif); letter-spacing: -0.035em; }
-      .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 100%; }
-      .contact-email { color: var(--muted); font-size: 0.9375rem; overflow-wrap: anywhere; }
-      footer { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
-      footer strong { color: var(--ink); font-weight: 600; margin-right: 12px; }
-      .footer-links { display: flex; gap: 26px; }
-      .footer-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
-      .footer-links .icon { width: 15px; height: 15px; }
-      main:focus-visible { outline-offset: -4px; }
-      @media (min-width: 901px) and (max-height: 850px) {
-        .hero { padding-block: 24px; }
-        .feature-media { max-height: max(220px, 31vh); }
-        .work-section { padding-top: 24px; }
-        .section-heading { margin-bottom: 14px; }
-      }
-      @media (max-width: 1100px) {
-        .container { width: calc(100% - 64px); }
-        .hero { gap: 40px; }
-        .hero-actions { gap: 18px; }
-        .project-card header, .project-body { padding-inline: 20px; }
-        .project-card h3 { font-size: 1.5rem; }
-        .editorial { gap: 48px; }
-      }
-      @media (max-width: 900px) {
-        .hero { gap: 28px; }
-        .lead { font-size: 1.0625rem; }
-        .feature-caption { padding: 16px 18px 6px; }
-        .feature-caption h2 { font-size: 1.4375rem; }
-        .feature-details summary, .feature-story { padding-inline: 18px; }
-        .project-grid { grid-template-columns: 1fr; }
-        .project-card { display: grid; grid-template-columns: 2fr 3fr; }
-        .project-card header { grid-column: 1 / -1; }
-        .project-image { aspect-ratio: auto; }
-        .project-row { grid-template-columns: 1fr 2.5fr auto; gap: 18px; padding: 18px 20px; }
-        .editorial { grid-template-columns: 0.7fr 1.3fr; gap: 36px; }
-        .contact-panel { padding: 36px; }
-      }
-      @media (max-width: 700px) {
-        :root { --nav-height: 3.75rem; }
-        .container { width: calc(100% - 40px); }
-        .nav-inner { width: calc(100% - 24px); gap: 10px; }
-        .brand { margin-right: 0; }
-        .brand-monogram { font-size: 23px; }
-        .brand-name { display: none; }
-        .nav-links { flex: 1; flex-wrap: wrap; align-self: stretch; gap: 0 4px; }
-        .nav-links a { flex: 1 0 auto; justify-content: center; min-height: 1.875rem; font-size: 0.875rem; }
-        .nav-links a:focus-visible { outline-offset: -3px; }
-        .hero { grid-template-columns: 1fr; padding-block: 28px; }
-        .hero-copy { padding-top: 0; }
-        .hero .eyebrow { margin-bottom: 14px; }
-        .wordmark { font-size: clamp(3.5rem, 16vw, 5rem); }
-        .lead, .hero-actions { margin-top: 18px; }
-        .availability { margin-top: 12px; }
-        .feature-media { max-height: 240px; }
-        .currently { grid-template-columns: 1fr; gap: 8px; padding-top: 20px; }
-        .section-heading { margin-bottom: 14px; column-gap: 12px; }
-        .project-card { display: block; }
-        .project-card header, .project-body { padding: 14px 18px; }
-        .project-image { aspect-ratio: 2; }
-        .project-row { display: grid; grid-template-columns: 1fr; gap: 8px; padding: 14px 18px; }
-        .editorial { grid-template-columns: 1fr; gap: 18px; }
-        .section-intro p { max-width: 40ch; margin-top: 12px; }
-        .section-intro .text-link { margin-top: 4px; }
-        .writing-link { grid-template-columns: 20px 1fr 20px; gap: 12px; }
-        .writing-title { font-size: 1.25rem; }
-        .about-lead { font-size: 1.125rem; }
-        .contact { padding-bottom: 32px; }
-        .contact-panel { align-items: flex-start; flex-direction: column; gap: 22px; padding: 26px 22px; border-radius: 18px; }
-        footer { align-items: flex-start; flex-direction: column; padding-block: 20px; }
-        footer strong { display: block; }
-      }
-      @media (max-width: 380px) {
-        .nav-inner { width: calc(100% - 16px); gap: 8px; }
-        .brand-monogram { font-size: 21px; }
-        .hero-actions { gap: 14px; }
-        .button { padding-inline: 16px; }
-        .project-card header, .project-body, .feature-caption, .feature-details summary, .feature-story { padding-inline: 14px; }
-        .project-row { padding-inline: 14px; }
-        .feature-caption h2 { font-size: 1.375rem; }
-        .project-links { column-gap: 16px; }
-        .project-meta, .feature-title { column-gap: 8px; }
-        .status { padding-inline: 6px; }
-      }
-      @media (max-width: 19rem) {
-        :root { --nav-height: 6rem; }
-        .nav-inner { flex-wrap: wrap; justify-content: space-between; gap: 0; }
-        .nav-links { display: grid; grid-template-columns: repeat(2, 1fr); }
-        .footer-links { flex-wrap: wrap; gap: 14px; }
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        .writing-link > .icon { transition: transform 150ms ease; }
-        .writing-link:is(:hover, :focus-visible) > .icon { transform: translateX(3px); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .theme-toggle { transition: none; }
+      @media (max-width: 760px) {
+        .statement { line-height: 1.14; }
+        .statement span { display: inline; }
+        .plate canvas, .plate img { height: 270px; }
+        .row.row > :is(h2, .prose, ul, .coming, svg, .reading) { grid-column: 1 / -1; }
+        .row > h2 + :is(.prose, ul) { margin-top: 18px; }
+        .trace text { --size: 3.6px; }
+        .reading { margin-top: 12px; }
+        #reading { min-height: 8.3em; font-size: 1.1875rem; }
+        pre { font-size: 0.75rem; }
+        .shot img { min-height: 300px; object-position: 50% 40%; }
       }
     </style>
+    <script src="/plate.js" defer></script>
   </head>
   <body>
-    <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></symbol>
-      <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
-      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
-      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
-      <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" /></symbol>
-    </svg>
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="top-nav">
-      <div class="container nav-inner">
-        <a class="brand" href="#main-content" aria-label="DC — Daniel Cazares, home">
-          <span class="brand-monogram">DC</span>
-          <span class="brand-name" aria-hidden="true">Daniel Cazares</span>
-        </a>
-        <nav class="nav-links" aria-label="Primary">
-          <a href="#work-heading">Work</a>
-          <a href="#writing-heading">Writing</a>
-          <a href="#music-heading">Music</a>
-          <a href="#contact-heading">Contact</a>
-        </nav>
-        <button class="theme-toggle" type="button" aria-label="Dark mode">
-          <svg class="icon icon-sun" aria-hidden="true"><use href="#sun" /></svg>
-          <svg class="icon icon-moon" aria-hidden="true"><use href="#moon" /></svg>
-        </button>
-      </div>
+    <header class="site-head">
+      <h1 class="site-name">Daniel Cazares</h1>
+      <a href="#freespace">Work</a>
+      <a href="#writing-heading">Writing</a>
+      <a href="#contact-heading">Contact</a>
+      <button class="theme-toggle" type="button" aria-label="Dark mode">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M11 2a9 9 0 0 1 0 18Z" fill="currentColor" /></svg>
+      </button>
     </header>
+
     <main id="main-content" tabindex="-1">
-      <div class="container hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Software engineer</p>
-          <h1 class="wordmark"><span>Daniel</span> <span>Cazares<span class="period">.</span></span></h1>
-          <p class="lead">I build graphics engines and distributed systems. Sometimes, I write Latin poetry about them.</p>
-          <div class="hero-actions">
-            <a class="button" href="#work-heading">See my work <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg></a>
-            <a class="text-link" href="mailto:daniel@danielcazares.com">Email me <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
-          </div>
-          <p class="availability">Open to contracts</p>
-        </div>
-        <article class="feature" id="freespace" aria-labelledby="feature-heading" tabindex="-1">
-          <div class="feature-media">
-            <img src="/spacecraft.webp" alt="A spacecraft flying toward a star in a red nebula" width="800" height="450" fetchpriority="high" decoding="async" />
-            <span class="feature-label">Featured project</span>
-          </div>
-          <div class="feature-caption">
-            <div class="feature-title">
-              <h2 id="feature-heading">FreeSpace Open</h2>
-              <span class="status">Shipped</span>
-            </div>
-            <p>I built a Vulkan renderer for this space combat engine. Temporal anti-aliasing smooths edges in motion.</p>
-            <a class="text-link" href="https://github.com/danielchristiancazares/freespace2/tree/main/code/graphics/vulkan">Vulkan source on GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
-          </div>
-          <details class="feature-details">
-            <summary>Inside the renderer <svg class="icon" aria-hidden="true"><use href="#plus" /></svg></summary>
-            <div class="feature-story">
-              <p>The FreeSpace community maintains the engine. I wrote its Vulkan backend from scratch. Over a month, I tested at least 48 hypotheses and rewrote parts of the rendering pipeline several times to track down visual bugs.</p>
-              <p>The renderer also supports image-based lighting, ambient occlusion, soft bloom, and particle lighting.</p>
-              <p class="feature-tech">C++ · Vulkan · GLSL · CMake</p>
-              <a class="text-link" href="https://github.com/danielchristiancazares/freespace2/blob/main/docs/VULKAN_ARCHITECTURE_OVERVIEW.md">Read about the renderer’s architecture <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
-            </div>
-          </details>
-        </article>
+      <p class="statement"><span>I build graphics engines and distributed systems.</span> <span>Sometimes, I write Latin poetry about them.</span></p>
+
+      <div class="plate">
+        <canvas id="plate" tabindex="0" role="application" aria-label="A black hole and its glowing disk, drawn in dots. Use the arrow keys to choose a photon path." aria-describedby="reading"></canvas>
+        <span id="plate-mark" hidden></span>
+        <noscript><img src="/plate.webp" alt="A black hole and its glowing disk, drawn in dots" width="1440" height="450" /></noscript>
       </div>
 
-      <section class="container section work-section" aria-labelledby="work-heading">
-        <div class="section-heading">
-          <h2 id="work-heading" tabindex="-1">Selected work</h2>
-          <a class="text-link" href="#freespace">FreeSpace Open <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg></a>
+      <div class="row trace needs-plate">
+        <svg viewBox="-38 -14 78 28" aria-hidden="true">
+          <path id="ray-disk" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="0 5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+          <circle class="hole" r="2" vector-effect="non-scaling-stroke" />
+          <path id="ray" fill="none" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+          <circle id="ray-source" r="0.75" />
+          <text id="ray-eye" x="39.5" text-anchor="end">to your eye</text>
+          <text id="ray-disk-label" text-anchor="middle">the disk</text>
+        </svg>
+        <div class="reading">
+          <output id="reading" aria-live="off"></output>
+          <label class="tilt">Tilt the disk <input id="tilt" type="range" min="0" max="88" value="80" /> <output id="tilt-value">80° from face-on</output></label>
         </div>
-        <div class="project-grid">
-          <article class="project-card" aria-labelledby="nullpath-heading">
-            <header>
-              <div class="project-meta">
-                <span class="project-kind">Scientific computing</span>
-                <span class="status status-progress">In progress</span>
-              </div>
-              <h3 id="nullpath-heading">NullPath</h3>
-            </header>
-            <div class="project-image">
-              <img src="/blackhole.webp" alt="Light bending around a black hole and its glowing accretion disk" width="800" height="450" loading="lazy" decoding="async" fetchpriority="low" />
-            </div>
-            <div class="project-body">
-              <p class="project-description">I built a tracer that renders black holes by following photons through curved spacetime. I’m working toward CPU and GPU results that match bit for bit.</p>
-              <p class="project-tech">C++ · CUDA · Differential geometry</p>
-              <div class="project-links">
-                <a class="text-link" href="https://github.com/danielchristiancazares/nullpath">NullPath on GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
-                <a class="text-link" href="https://github.com/danielchristiancazares/nullpath#quickstart" aria-label="Demo instructions for NullPath">Demo instructions <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
-              </div>
-            </div>
-          </article>
-          <article class="project-card" aria-labelledby="claims-heading">
-            <header>
-              <div class="project-meta">
-                <span class="project-kind">Distributed systems</span>
-                <span class="status">Shipped</span>
-              </div>
-              <h3 id="claims-heading">Healthcare claims platform</h3>
-            </header>
-            <div class="project-image">
-              <img src="/healthcare.webp" alt="Data streams converge, then branch through several processing nodes" width="800" height="450" loading="lazy" decoding="async" fetchpriority="low" />
-            </div>
-            <div class="project-body">
-              <p class="project-description">I helped build a platform that processes large volumes of claims for price transparency and regulatory compliance. I worked on Kafka middleware, validated vendor APIs, and tested the system under load.</p>
-              <p class="project-tech">Kafka · Load testing · Resource scaling</p>
-            </div>
-          </article>
-          <article class="project-card project-row" aria-labelledby="last-light-heading">
-            <div>
-              <span class="project-kind">Browser game</span>
-              <h3 id="last-light-heading">Last Light</h3>
-            </div>
-            <div>
-              <p class="project-description">You start alone in a district overrun by zombies. Scavenge supplies and recruit survivors who grow food, build shelters, and stand guard.</p>
-              <p class="project-tech">JavaScript · Three.js · WebGL 2</p>
-            </div>
-            <a class="text-link" href="https://lastlight.danielcazares.com">Play Last Light <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
-          </article>
-        </div>
-        <aside class="currently" aria-label="Current work">
-          <span class="eyebrow">Currently</span>
-          <p>I’m writing about the Vulkan port and exploring differential geometry for NullPath.</p>
-        </aside>
-      </section>
+      </div>
 
-      <section class="section writing-section" aria-labelledby="writing-heading">
-        <div class="container editorial">
-          <div class="section-intro">
-            <h2 id="writing-heading" tabindex="-1">Writing</h2>
-            <p>Notes on software design and working with language models.</p>
-            <a class="text-link" href="/rss.xml">Subscribe via RSS <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg></a>
-          </div>
-          <div>
-            <ol class="writing-list">
-              <li>
-                <a class="writing-link" href="/architecture.html">
-                  <span class="writing-number" aria-hidden="true">01</span>
-                  <span>
-                    <span class="writing-title">Type-Driven Design in Rust</span>
-                    <span class="writing-description">Use Rust’s type system to make invalid states unrepresentable.</span>
-                  </span>
-                  <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg>
-                </a>
-              </li>
-              <li>
-                <a class="writing-link" href="/ifa-spec.html">
-                  <span class="writing-number" aria-hidden="true">02</span>
-                  <span>
-                    <span class="writing-title">Invariant-First Architecture</span>
-                    <span class="writing-description">The full specification covers ownership, state transitions, and validation at system boundaries.</span>
-                  </span>
-                  <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg>
-                </a>
-              </li>
-              <li>
-                <a class="writing-link" href="/llm-learnings.html">
-                  <span class="writing-number" aria-hidden="true">03</span>
-                  <span>
-                    <span class="writing-title">What I’ve Learned About LLMs</span>
-                    <span class="writing-description">How I structure prompts, manage context, and check whether a model fixed a bug.</span>
-                  </span>
-                  <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg>
-                </a>
-              </li>
-            </ol>
-            <details class="upcoming">
-              <summary>3 pieces in progress <svg class="icon" aria-hidden="true"><use href="#plus" /></svg></summary>
-              <ul>
-                <li>On the Vulkan Port: A Post-Mortem</li>
-                <li>Mathematical Noir</li>
-                <li>Programming Philosophy in Latin</li>
-              </ul>
-            </details>
-          </div>
+      <section class="row nullpath" id="work-heading" aria-labelledby="nullpath-heading">
+        <h2 id="nullpath-heading">NullPath</h2>
+        <div class="prose">
+          <p>I built a tracer that renders black holes by following photons through curved spacetime. I’m working toward CPU and GPU results that match bit for bit.</p>
+          <p class="needs-plate">The picture above is a small JavaScript version, running in your browser. It draws each dot by following light backwards from your eye.</p>
+          <p>Jean-Pierre Luminet published the first picture like this in 1979. He plotted it by hand, black ink on white, then inverted it. <button class="invert needs-plate" type="button">Invert this page.</button></p>
+          <p class="made">C++, CUDA, differential geometry. In progress.</p>
+          <p class="links"><a href="https://github.com/danielchristiancazares/nullpath">NullPath on GitHub</a> <a href="https://github.com/danielchristiancazares/nullpath#quickstart">How to run it</a></p>
         </div>
       </section>
 
-      <section class="container section editorial" id="about-heading" aria-labelledby="music-heading">
-        <h2 id="music-heading" tabindex="-1">Music &amp; interests</h2>
-        <div>
-          <p class="about-lead">I make music in Ableton and experiment with Suno.</p>
-          <p class="about-details" id="interests-heading">I study Latin, medieval Christianity around 1400, and World War II history. I also sponsor the Bevy game engine.</p>
+      <section class="row freespace" id="freespace" aria-labelledby="freespace-heading">
+        <div class="prose">
+          <h2 id="freespace-heading">FreeSpace Open</h2>
+          <p>The FreeSpace community maintains this space combat engine. I wrote its Vulkan renderer from scratch. Over a month, I tested at least 48 hypotheses and rewrote parts of the pipeline several times to track down visual bugs.</p>
+          <p>It supports image-based lighting, ambient occlusion, soft bloom, and particle lighting. If you call its lighting passes out of order, the code doesn’t compile: each pass returns a value that the next one requires.</p>
+          <p class="made">C++, Vulkan, GLSL, CMake. Shipped.</p>
+          <p class="links"><a href="https://github.com/danielchristiancazares/freespace2/tree/main/code/graphics/vulkan">Vulkan source</a> <a href="https://github.com/danielchristiancazares/freespace2/blob/main/docs/VULKAN_ARCHITECTURE_OVERVIEW.md">How the renderer is built</a></p>
+        </div>
+        <figure>
+<pre tabindex="0" role="region" aria-label="Three C++ function signatures"><code><b>DeferredGeometryCtx</b>
+deferredLightingBegin(RecordingFrame &amp;rec, …);
+
+<i>DeferredLightingCtx</i>
+deferredLightingEnd(RecordingFrame &amp;rec,
+    <b>DeferredGeometryCtx</b> &amp;&amp;geometry);
+
+void
+deferredLightingFinish(RecordingFrame &amp;rec,
+    <i>DeferredLightingCtx</i> &amp;&amp;lighting, …);</code></pre>
+          <figcaption>Abridged from <a href="https://github.com/danielchristiancazares/freespace2/blob/main/code/graphics/vulkan/VulkanRenderer.h">VulkanRenderer.h</a></figcaption>
+        </figure>
+      </section>
+
+      <a class="shot" href="https://lastlight.danielcazares.com" aria-label="Play Last Light" tabindex="-1">
+        <img src="/lastlight.webp" srcset="/lastlight-900.webp 900w, /lastlight.webp 1920w" sizes="100vw" alt="Last Light: a survivor in a yellow coat stands outside a cabin at dawn, among pines and a broken road" width="1920" height="1080" loading="lazy" decoding="async" />
+      </a>
+      <section class="row lastlight" aria-labelledby="last-light-heading">
+        <h2 id="last-light-heading">Last Light</h2>
+        <div class="prose">
+          <p>This is my survival game for the browser. You start alone in a district overrun by zombies. Scavenge supplies and recruit survivors who grow food, build shelters, and stand guard.</p>
+          <p class="made">JavaScript, Three.js, WebGL 2.</p>
+          <p class="links"><a href="https://lastlight.danielcazares.com">Play it in your browser</a></p>
         </div>
       </section>
 
-      <section class="container contact" aria-labelledby="contact-label">
-        <div class="contact-panel">
-          <div>
-            <p class="eyebrow" id="contact-label">Contact</p>
-            <h2 id="contact-heading" tabindex="-1">Tell me what you’re building.</h2>
-          </div>
-          <div class="contact-actions">
-            <a class="button" href="mailto:daniel@danielcazares.com">Email me <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
-            <span class="contact-email">daniel@danielcazares.com</span>
-          </div>
+      <section class="row claims" aria-labelledby="claims-heading">
+        <h2 id="claims-heading">Healthcare claims platform</h2>
+        <div class="prose">
+          <p>I helped build a platform that processes large volumes of claims for price transparency and regulatory compliance. I worked on Kafka middleware, validated vendor APIs, and tested the system under load.</p>
+          <p class="made">Kafka, load testing, resource scaling. Shipped.</p>
         </div>
+      </section>
+
+      <section class="row writing" aria-labelledby="writing-heading">
+        <h2 id="writing-heading" tabindex="-1">Writing</h2>
+        <ul>
+          <li><a href="/architecture.html">Type-Driven Design in Rust</a><p>Use Rust’s type system to make invalid states unrepresentable.</p></li>
+          <li><a href="/ifa-spec.html">Invariant-First Architecture</a><p>The full specification behind that approach. It covers ownership, state transitions, and validation at system boundaries.</p></li>
+          <li><a href="/llm-learnings.html">What I’ve Learned About LLMs</a><p>How I structure prompts, manage context, and check whether a model fixed a bug.</p></li>
+        </ul>
+        <p class="coming">I’m working on three more: <em>On the Vulkan Port: A Post-Mortem</em>, <em>Mathematical Noir</em>, and <em>Programming Philosophy in Latin</em>. <a href="/rss.xml">Subscribe by RSS</a> to get them.</p>
+      </section>
+
+      <section class="row music" id="about-heading" aria-labelledby="music-heading">
+        <h2 id="music-heading">Music and interests</h2>
+        <div class="prose" id="interests-heading">
+          <p>I make music in Ableton and experiment with Suno. I study Latin, medieval Christianity around 1400, and World War II history. I also sponsor the Bevy game engine.</p>
+        </div>
+      </section>
+
+      <section class="row contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading" tabindex="-1">Tell me what you’re building.</h2>
+        <p>I’m open to contracts. <a href="mailto:daniel@danielcazares.com">daniel@danielcazares.com</a></p>
       </section>
     </main>
-    <footer class="container">
-      <p><strong>Daniel Cazares</strong> Building things that matter.</p>
-      <nav class="footer-links" aria-label="Elsewhere">
-        <a href="mailto:daniel@danielcazares.com">Email <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
-        <a href="https://github.com/danielchristiancazares">GitHub <svg class="icon" aria-hidden="true"><use href="#arrow-up-right" /></svg></a>
-        <a href="/rss.xml">RSS <svg class="icon" aria-hidden="true"><use href="#arrow-right" /></svg></a>
-      </nav>
+
+    <footer>
+      <span>Links you haven’t opened are blueshifted. The ones you have are redshifted.</span>
+      <a href="https://github.com/danielchristiancazares">GitHub</a>
     </footer>
   </body>
 </html>

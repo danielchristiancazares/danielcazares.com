@@ -14,7 +14,7 @@
 
   function applyTheme(theme) {
     page.dataset.theme = theme;
-    themeColor.content = theme === 'dark' ? '#151412' : '#faf8f4';
+    themeColor.content = theme === 'dark' ? '#0b0c0e' : '#f4f5f4';
   }
 
   // Set the colors before the browser paints the page.
@@ -29,8 +29,7 @@
       button.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
     }
 
-    updateButton();
-    button.addEventListener('click', () => {
+    function switchTheme() {
       const theme = page.dataset.theme === 'dark' ? 'light' : 'dark';
       applyTheme(theme);
       updateButton();
@@ -39,7 +38,11 @@
       } catch {
         // The selection still applies for this page.
       }
-    });
+    }
+
+    updateButton();
+    button.addEventListener('click', switchTheme);
+    document.querySelector('.invert')?.addEventListener('click', switchTheme);
 
     window.addEventListener('pageshow', event => {
       if (event.persisted) {
