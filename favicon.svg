@@ -1,7 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 52">
   <style>
-    path { fill: #101214 }
-    @media (prefers-color-scheme: dark) { path { fill: #eceeed } }
+    svg { color: #1b1a17; --rim: #bb3719 }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f5f1e6; --rim: #ff8767 }
+    }
+    #paper:target ~ g { color: #1b1a17; --rim: #bb3719 }
+    #night:target ~ g { color: #f5f1e6; --rim: #ff8767 }
   </style>
-  <path fill-rule="evenodd" d="M32 4a28 28 0 1 0 0 56 28 28 0 0 0 0-56Zm5 8a20 20 0 1 1 0 40 20 20 0 0 1 0-40Z"/>
+  <view id="paper" viewBox="0 0 64 52"/>
+  <view id="night" viewBox="0 0 64 52"/>
+  <g transform="rotate(-13 32 26)" fill="currentColor">
+    <path d="M17 26a15 15 0 1 1 30 0Q32 30 17 26ZM20 35Q32 37 44 35A15 15 0 0 1 20 35Z"/>
+    <path d="M2 27C2 23 11 22 14 18C25 0 39 0 50 18C53 22 62 23 62 27" stroke="currentColor" stroke-width="2.4" fill="none"/>
+    <path d="M2 27C2 34 62 34 62 27" stroke="var(--rim)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  </g>
 </svg>

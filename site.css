@@ -17,6 +17,13 @@
 }
 
 @font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "JetBrains Mono";
   src: url("/fonts/jetbrains-mono.woff2") format("woff2");
   font-weight: 400 500;
@@ -30,30 +37,28 @@
   size-adjust: 106%;
 }
 
-/* Light is the negative: ink on paper. Dark is the positive: light on black. */
 :root {
   color-scheme: light;
-  --paper: #f4f5f4;
-  --shade: #e7e9e8;
-  --ink: #101214;
-  --muted: #54595d;
-  --toward: #1b3fd6;
-  --away: #b3231a;
-  --hole: #101214;
-  --gutter: clamp(20px, 4.5vw, 72px);
+  --paper: #faf7ee;
+  --shade: #eeeade;
+  --ink: #1b1a17;
+  --muted: #615d55;
+  --accent: #b7361c;
+  --rule: #aaa599;
+  --gutter: clamp(20px, 5vw, 88px);
   --serif: "STIX Two", "STIX Two fallback", serif;
+  --sans: "Space Grotesk", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0b0c0e;
-  --shade: #191b1e;
-  --ink: #eceeed;
-  --muted: #a3a8ac;
-  --toward: #97abff;
-  --away: #ff8d7c;
-  --hole: #0b0c0e;
+  --paper: #141514;
+  --shade: #262723;
+  --ink: #f5f1e6;
+  --muted: #c0bcb1;
+  --accent: #ff8767;
+  --rule: #6c6a61;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -75,13 +80,11 @@ p { text-wrap: pretty; }
 img, svg, canvas { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; }
 
-/* A link you haven't opened is blueshifted. One you've left is redshifted. */
-a { color: var(--toward); text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-a:visited { color: var(--away); }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
 
 ::selection { background: var(--ink); color: var(--paper); }
-:focus-visible { outline: 2px solid var(--toward); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 main:focus, h2:focus { outline: none; }
 
 .skip-link {
@@ -99,13 +102,31 @@ main:focus, h2:focus { outline: none; }
 .site-head {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 2.4vw, 32px);
-  min-height: 72px;
-  padding-inline: var(--gutter);
+  gap: clamp(18px, 2.5vw, 40px);
+  padding: clamp(10px, 1.16vw, 24px) 0;
+  margin-inline: max(var(--gutter), (100% - 96rem) / 2);
+  border-bottom: 1px solid var(--rule);
+  font: 500 clamp(1rem, 1.19vw, 1.125rem)/1.2 var(--sans);
 }
-.site-name { margin-right: auto; font-size: 1.3125rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap; }
+.site-name {
+  display: flex;
+  align-items: center;
+  gap: 0.38em;
+  margin-right: auto;
+  font: 600 clamp(1.5rem, 2.04vw, 2rem)/1 var(--serif);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.site-name::before {
+  content: "";
+  width: 1.75em;
+  height: 1.5em;
+  margin: 0.02em 0 0 -0.08em;
+  background: center / contain no-repeat url("/favicon.svg#paper");
+}
+[data-theme="dark"] .site-name::before { background-image: url("/favicon.svg#night"); }
 .site-head a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration-color: transparent; }
-.site-head a:hover { text-decoration-color: currentColor; }
+.site-head a:hover, .theme-toggle:hover { color: var(--accent); }
 
 .theme-toggle {
   display: grid;
@@ -124,11 +145,15 @@ main:focus, h2:focus { outline: none; }
 
 @media (max-width: 600px) {
   body { font-size: 1.125rem; }
-  .site-head { min-height: 60px; gap: 13px; font-size: 1.0625rem; }
-  .site-name { font-size: 1.125rem; }
+  .site-head { gap: 3.5vw; font-size: 0.90625rem; }
+  .site-name { font-size: clamp(1.125rem, 5.4vw, 1.5rem); }
+  .theme-toggle { margin-left: -5px; }
+  .theme-toggle svg { width: 19px; height: 19px; }
 }
-@media (max-width: 359px) {
-  .site-head { gap: 8px; font-size: 0.875rem; }
-  .site-name { font-size: 0.9375rem; }
-  .theme-toggle { margin-left: -8px; }
+@media (max-width: 480px) {
+  .site-head a[href$="#freespace"] { display: none; }
+}
+@media (max-width: 365px) {
+  .site-head { gap: 10px; font-size: 0.875rem; }
+  .site-name::before { display: none; }
 }

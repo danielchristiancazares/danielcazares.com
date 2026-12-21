@@ -14,7 +14,7 @@
 
   function applyTheme(theme) {
     page.dataset.theme = theme;
-    themeColor.content = theme === 'dark' ? '#0b0c0e' : '#f4f5f4';
+    themeColor.content = theme === 'dark' ? '#141514' : '#faf7ee';
   }
 
   // Set the colors before the browser paints the page.
@@ -42,7 +42,6 @@
 
     updateButton();
     button.addEventListener('click', switchTheme);
-    document.querySelector('.invert')?.addEventListener('click', switchTheme);
 
     window.addEventListener('pageshow', event => {
       if (event.persisted) {
