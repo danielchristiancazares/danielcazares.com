@@ -7,6 +7,12 @@
     <language>en</language>
     <atom:link href="https://danielcazares.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>What I’ve Learned About LLMs in 2026</title>
+      <link>https://danielcazares.com/llm-learnings-2026.html</link>
+      <guid>https://danielcazares.com/llm-learnings-2026.html</guid>
+      <description>I told Codex it liked the smell of tests passing. Then I tried to get it to like the smell a little less.</description>
+    </item>
+    <item>
       <title>Type-Driven Design in Rust</title>
       <link>https://danielcazares.com/architecture.html</link>
       <guid>https://danielcazares.com/architecture.html</guid>

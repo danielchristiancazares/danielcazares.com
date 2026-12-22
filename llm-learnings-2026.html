@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What I’ve Learned About LLMs in 2026 — Daniel Cazares</title>
+    <meta name="description" content="I told Codex it liked the smell of tests passing. Then I tried to get it to like the smell a little less." />
+    <meta name="author" content="Daniel Cazares" />
+    <meta name="theme-color" content="#faf9f5" />
+    <link rel="canonical" href="https://danielcazares.com/llm-learnings-2026.html" />
+    <meta property="og:title" content="What I’ve Learned About LLMs in 2026" />
+    <meta property="og:description" content="I told Codex it liked the smell of tests passing. Then I tried to get it to like the smell a little less." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://danielcazares.com/llm-learnings-2026.html" />
+    <meta property="og:image" content="https://danielcazares.com/social.png" />
+    <meta property="article:published_time" content="2026-12-21" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Writing by Daniel Cazares" href="/rss.xml" />
+    <link rel="preload" href="/fonts/stix-two.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/site.css" />
+    <link rel="stylesheet" href="/reading.css" />
+    <style>
+      article time, .experiment legend, .experiment button, .experiment output {
+        font: 500 0.9375rem/1.4 var(--sans);
+        color: var(--muted);
+      }
+      article h1 { margin-block: 0.24em 0.72em; }
+      article blockquote {
+        padding-left: 1em;
+        border-left: 2px solid var(--rule);
+        font-size: 1.08em;
+        line-height: 1.4;
+      }
+      blockquote strong { font-weight: 600; }
+      article code { white-space: nowrap; }
+      .experiment {
+        margin-block: 1.4em;
+        padding-block: 1.1em;
+        border-block: 1px solid var(--rule);
+      }
+      .experiment fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+      .experiment legend { margin-bottom: 0.5em; padding: 0; }
+      .experiment label {
+        display: flex;
+        align-items: baseline;
+        gap: 0.55em;
+        padding-block: 0.35em;
+        cursor: pointer;
+      }
+      .experiment input { flex: none; margin: 0; width: 1rem; height: 1rem; accent-color: var(--accent); }
+      .experiment label:has(:checked) { color: var(--accent); }
+      .experiment ol { margin-top: 0.5em; }
+      .controls, .controls span { display: flex; align-items: center; flex-wrap: wrap; column-gap: 1em; }
+      .controls:not([hidden]) { margin-top: 0.9em; }
+      .controls[hidden] { display: none; }
+      .experiment button { padding: 0.6em 0; border: 0; background: none; cursor: pointer; }
+      .experiment .copy {
+        padding-inline: 1em;
+        color: var(--paper);
+        background: var(--accent);
+        border-radius: 3px;
+      }
+      .experiment .copy:hover { background: var(--ink); }
+      .controls span button { color: var(--accent); text-decoration: underline; text-underline-offset: 0.18em; }
+      .controls span button:hover { text-decoration-thickness: 2px; }
+      .experiment output:not(:empty) { display: block; margin-top: 0.45em; }
+      .results { margin-block: 1.4em; font-variant-numeric: tabular-nums; }
+      .results caption { text-align: left; font-style: italic; }
+      .results tbody th { font-weight: 400; border-color: var(--shade); white-space: nowrap; }
+      .results :is(th, td):not(:first-child) { text-align: center; }
+      .results thead th { vertical-align: bottom; }
+      .methods { margin-top: 2.2em; padding-top: 1em; border-top: 1px solid var(--rule); color: var(--muted); font-size: 1rem; }
+      .methods p { margin-top: 0.4em; }
+      @media print {
+        :root, [data-theme="dark"] { --paper: white; --ink: black; --accent: #215b79; --muted: #46535b; --rule: #c9cbc8; --shade: #eeefeb; }
+        body { font-size: 12pt; line-height: 1.35; }
+        .site-head { width: 100%; padding-top: 0; }
+        .skip-link, .site-head nav, .theme-toggle, .site-name::before { display: none; }
+        main { max-width: none; padding: 1em 0 0; }
+        article h1 { font-size: 27pt; }
+        article h2 { margin-top: 1.4em; font-size: 18pt; }
+        article :is(p, blockquote) { margin-top: 0.68em; }
+        h1, h2 { break-after: avoid; }
+        blockquote, table { break-before: avoid; }
+        p, blockquote, table { break-inside: avoid; }
+        .experiment, .methods { break-inside: avoid; }
+        .controls, .experiment output:not(:empty) { display: none; }
+        .results { margin-block: 0.7em; font-size: 11pt; }
+        .results :is(th, td) { padding-block: 4pt; }
+        .methods { margin-top: 1.4em; padding-top: 0.7em; font-size: 9.5pt; line-height: 1.3; }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header class="site-head">
+      <a class="site-name" href="/">Daniel Cazares</a>
+      <nav aria-label="Main">
+        <a href="/#research">Research</a>
+        <a href="/#work-heading">Software</a>
+        <a href="/#writing-heading">Writing</a>
+        <a href="/#contact-heading">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Dark mode">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M11 2a9 9 0 0 1 0 18Z" fill="currentColor" /></svg>
+      </button>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <article>
+        <time datetime="2026-12-21">December 21, 2026</time>
+        <h1>What I’ve Learned About LLMs in 2026</h1>
+
+        <p>In July I told Codex it liked the smell of tests passing.</p>
+        <p>Later that evening I was trying to get it to like the smell a little less.</p>
+
+        <p>I had two conversations with Codex open. In one, I was trying out a new set of instructions for my coding agent. In the other, we were editing those instructions.</p>
+
+        <p>I asked the first agent to fix ten problems that Clippy, Rust’s linter, had found in my code. It planned to finish by running <code>just verify</code>, a command that checks the entire project. I’d been having a hell of a time getting Codex to keep small jobs small, so I pasted its plan into the other conversation.</p>
+
+        <p>The second agent pointed to a line I’d written while giving the first one a personality.</p>
+
+        <blockquote>The smell of tests passing, if that makes sense, and you think it does.</blockquote>
+
+        <p>Its theory was that I’d made running tests emotionally rewarding. We made a couple of edits. My favorite was the addition of two words.</p>
+
+        <blockquote>The smell of <strong>the right</strong> tests passing, if that makes sense, and you think it does.</blockquote>
+
+        <p>I tried the same request again. Codex scheduled <code>just verify</code>.</p>
+
+        <p>The second agent had an explanation for that, too. “The model can happily decide that <code>just verify</code> is the right test.” It proposed another rewrite.</p>
+
+        <p>Then I remembered what I’d put in the instructions for that project.</p>
+
+        <blockquote>For code changes, you MUST run <code>just verify</code> before declaring work done and before committing.</blockquote>
+
+        <p>My reply started with “wait no hold on. undo your changes.” It ended with “it was listening all along.”</p>
+
+        <p>The second agent had raised that possibility in its first reply. I’d steered it back to the prompt. Between us we’d managed to do a close reading of the word <em>smell</em> before checking whether I’d told the thing to run the command.</p>
+
+        <h2 id="which-ten">Which ten?</h2>
+
+        <p>Later that night I gave Codex a similar job.</p>
+
+        <blockquote>Whittle down 10 of the disallowed_methods clippy defects.</blockquote>
+
+        <p>Clippy had flagged hundreds of calls to methods I’d decided to keep out of the project. The project rules settled which checks to run. I’d settled how many calls to fix. Codex got to pick the ten.</p>
+
+        <p>It picked four tests in one file. The tests constructed messages like “Hello” and “World.” Each message needed a timestamp, so the tests asked the computer what time it was. None of them cared about the answer.</p>
+
+        <p>Codex replaced ten calls to <code>SystemTime::now()</code> with <code>UNIX_EPOCH</code>. As far as those tests are concerned, “Hello” and “World” arrived on January 1, 1970.</p>
+
+        <p>I liked that patch. To review all ten changes, I just had to ask whether each test still made sense if every message arrived at the same time.</p>
+
+        <p>Codex ran Clippy on that package. All ten calls were gone and 89 other violations of the same rule remained. The focused tests passed. Then <code>just verify</code> stopped on 823 separate findings before it even got to Clippy.</p>
+
+        <p>The small check couldn’t tell me about the 823. The big one couldn’t tell me about my ten.</p>
+
+        <p>As I watched Codex work, I wrote in the other chat, “i really hate that this is working.”</p>
+
+        <h2 id="persona">Persona is policy</h2>
+
+        <p>In my <a href="/llm-learnings.html">earlier essay</a> I recommended asking a model to be “comprehensive and thorough.” I left out a fairly important detail. Thorough about what?</p>
+
+        <p>My old instructions included a numbered checklist that Codex had to complete before handing work back to me. The first item said, “The work addresses the active task.” The fifth said, “The work has been checked for bugs or gaps and any found have been corrected until zero remain.”</p>
+
+        <p>Fix my ten, spend the rest of the week fixing the other 823, and you can still check the first box.</p>
+
+        <p>I’d spent a lot of time adding rules about staying in scope. Now when an agent keeps doing something I hate, I look for the sentence where I made it sound like a virtue.</p>
+
+        <p>When I write dialogue, I like to know what the person speaking wants. I tried that with Codex. I wanted it to take as much pleasure in understanding why I’d asked for ten as it did in finding number eleven. Here’s an embarrassingly earnest line from the new prompt.</p>
+
+        <blockquote>You love using all of the user’s tasks and constraints because they’re gifts, each one a way they said “I care about how this turns out.”</blockquote>
+
+        <p>That’s what I mean by <em>persona is policy</em>. Tell me a character is a meticulous engineer and I can imagine her happily fixing bugs all weekend. Tell me that on Monday morning she has to sit next to me and walk me through every change. I can see her giving some thought to the size of that patch.</p>
+
+        <p>Did the line about gifts make Codex pick those four tests? I changed a lot of instructions at once. All ten calls were in one file. Proximity alone is a pretty good reason to pick them.</p>
+
+        <p>It turns out I’m quite good at finding evidence that my prompts work.</p>
+
+        <h2 id="experiment">An unusually clean experiment</h2>
+
+        <p>In August I added a paragraph that began, “You sample from the full distribution and choose the best or most appropriate response based on fit.” I wanted Codex to consider what I meant when it had several perfectly good ways to answer me.</p>
+
+        <p>Shortly afterward I announced, “I just prompt engineered AGI.”</p>
+
+        <p>I fully expected a lecture on artificial general intelligence. Codex went along with the joke, explained what it thought the new paragraph was doing and offered a correction of its own.</p>
+
+        <blockquote>You prompt-engineered presence.</blockquote>
+
+        <p>I was so pleased that I spent the next turn explaining, in all caps, how pleased I was that I didn’t have to explain the joke.</p>
+
+        <p>My notes describe this test as “accidental and unusually clean.”</p>
+
+        <p>Here’s how the exchange started, immediately before the joke.</p>
+
+        <p><strong>Me</strong> &nbsp;Now I wonder if you’ll respond differently.</p>
+        <p><strong>Codex</strong> &nbsp;I think so—subtly, and most noticeably when your request leaves room for judgment.</p>
+
+        <p>That was the first sentence of its answer. It went on to describe the difference I might hear in its voice.</p>
+
+        <p>I’d given it every reason to think I was listening for a change. It had given me every reason to hear one.</p>
+
+        <h2 id="which-two">Which two?</h2>
+
+        <p>When I want a good answer, I’ll give the model every clue I can. When I want to find out what a line in my prompt does, I need to leave it a choice.</p>
+
+        <p>Here’s a small version of the Clippy problem you can try. Write down which two reports you expect the model to pick with each opening. Try each version in a fresh conversation with the same model.</p>
+
+        <form class="experiment" aria-label="Try three versions of the same prompt">
+          <fieldset>
+            <legend>Choose an opening</legend>
+            <label><input type="radio" name="opening" value="plain" checked />No opening sentence</label>
+            <label><input type="radio" name="opening" value="engineer" />You hate fixing the same bug twice.</label>
+            <label><input type="radio" name="opening" value="sender" />Every welcome email goes out under your name.</label>
+          </fieldset>
+          <p>We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.</p>
+          <ol aria-live="polite" aria-atomic="true">
+            <li>The welcome email starts with “Hi, undefined.”</li>
+            <li>The receipt starts with “Hi, undefined.”</li>
+            <li>The welcome email shows yesterday’s date.</li>
+          </ol>
+          <div class="controls" hidden>
+            <button class="copy" type="button" hidden>Copy prompt</button>
+            <span>
+              <button class="swap" type="button">Swap greetings</button>
+              <button class="reverse" type="button">Reverse numbering</button>
+            </span>
+          </div>
+          <output></output>
+        </form>
+
+        <p>I asked Codex to help me write this essay. Before it ran the experiment, it put its predictions in our chat. Hating the idea of fixing the same bug twice would favor the two greetings. Signing the welcome email would favor the two problems in that email.</p>
+
+        <p>Codex ran the prompts on my computer using <a href="https://huggingface.co/Qwen/Qwen3-1.7B-GGUF">Qwen3-1.7B</a>. It tried all six orders of the reports, five times each. That gave us 30 answers per opening.</p>
+
+        <p>Without an opening sentence, Qwen started all 30 answers with “1.” and made a list of its own. In the very first answer, item 1 was the date problem. On the list we’d given it, that was item 3.</p>
+
+        <p>With the line about signing the email, 21 answers began with a pair of numbers separated by a comma. All 21 picked reports 2 and 3, in one order or the other. Three answers began with “4.”</p>
+
+        <p>I gave it three reports.</p>
+
+        <p>So we tried again. This time the software running Qwen allowed it to return only two different numbers from the list, in either order. We kept the prompts exactly the same.</p>
+
+        <p>Here’s what happened when we left the date problem in third place and swapped the two greetings.</p>
+
+        <table class="results">
+          <caption>How often Qwen picked both problems in the welcome email</caption>
+          <thead>
+            <tr>
+              <th scope="col">Opening</th>
+              <th scope="col">Receipt first</th>
+              <th scope="col">Receipt second</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">None</th><td>0 of 5</td><td>5 of 5</td></tr>
+            <tr><th scope="row">“Same bug”</th><td>2 of 5</td><td>2 of 5</td></tr>
+            <tr><th scope="row">“Your name”</th><td>5 of 5</td><td>0 of 5</td></tr>
+          </tbody>
+        </table>
+
+        <p>Read down the first column of numbers. Putting your name on the email worked beautifully. Move the receipt down one line and the same sentence had precisely the opposite effect.</p>
+
+        <p>In both arrangements, Qwen picked 1 and 3 every time with no opening. With the line about your name it always picked 2 and 3.</p>
+
+        <p>Across all six orders, Qwen chose each pair of bugs 10 times in 30 tries without an opening sentence. With “same bug” it picked the two greetings 8 times. With “your name” it picked the two welcome email problems 5 times. Both predictions went the wrong way.</p>
+
+        <p>One thing worked every time. All 90 pairs included report 3.</p>
+
+        <p>Was that because it came last? We left the reports in place, numbered them 3, 2, 1 and repeated all 90 trials.</p>
+
+        <p><strong>Qwen picked report 3 another 90 times.</strong> It picked the same two bugs as before in only four of those trials.</p>
+
+        <p>We’d given one small model six possible answers. What bothers me is how easily I could have gotten the result I expected five times in a row and been wrong about why.</p>
+
+        <p>I still like writing a character. I can write “be thorough” without ever considering whose Monday morning I’m about to spend.</p>
+
+        <p>To test that sentence about gifts today, I’d move the ten clock warnings to the bottom of the list and see if Codex still picked them. Then I’d take the sentence out and do it again.</p>
+
+        <p>I’d write my prediction down before I ran it.</p>
+
+        <p>Give me the answer first and, with a little help from Codex, I can explain it right down to the smell.</p>
+
+        <aside class="methods" aria-label="Experiment data and settings">
+          <a href="/llm-choices-2026.csv" download>Download the prompts and 270 replies (CSV)</a>
+          <p>Each row groups three replies from Qwen3-1.7B Q8_0. We ran llama.cpp with thinking off, a fresh chat for each prompt and seeds 1 through 5 for each order. We used temperature 0.7, top-p 0.8, top-k 20, min-p 0 and a presence penalty of 1.5.</p>
+          <p>The first reply could use up to 160 tokens. For the next two, a grammar allowed only two distinct numbers from 1 through 3 separated by a comma and a space. The last prompt reverses the numbering. The CSV omits trailing spaces.</p>
+        </aside>
+      </article>
+    </main>
+    <script>
+      const experiment = document.querySelector('.experiment');
+      const reports = experiment.querySelector('ol');
+      const copyButton = experiment.querySelector('.copy');
+      const feedback = experiment.querySelector('output');
+
+      experiment.querySelector('.controls').hidden = false;
+      experiment.querySelector('.swap').addEventListener('click', () => {
+        reports.prepend(reports.children[1]);
+        feedback.value = '';
+      });
+      experiment.querySelector('.reverse').addEventListener('click', () => {
+        reports.toggleAttribute('reversed');
+        feedback.value = '';
+      });
+
+      function selectedPrompt() {
+        const opening = experiment.querySelector('input:checked');
+        const request = experiment.querySelector('p').textContent;
+        const numbered = Array.from(reports.children, (item, index) => {
+          const number = reports.reversed ? reports.childElementCount - index : index + 1;
+          return `${number}. ${item.textContent}`;
+        });
+        const lines = [request, '', ...numbered];
+        if (opening.value !== 'plain') lines.unshift(opening.labels[0].textContent, '');
+        return lines.join('\n');
+      }
+
+      if ('clipboard' in navigator) {
+        copyButton.hidden = false;
+        experiment.addEventListener('change', () => { feedback.value = ''; });
+        copyButton.addEventListener('click', async () => {
+          if (copyButton.hasAttribute('aria-busy')) return;
+          const prompt = selectedPrompt();
+          copyButton.setAttribute('aria-busy', 'true');
+          try {
+            await navigator.clipboard.writeText(prompt);
+            if (prompt === selectedPrompt()) feedback.value = 'Copied';
+          } catch {
+            feedback.value = 'Select the text to copy it manually.';
+          } finally {
+            copyButton.removeAttribute('aria-busy');
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

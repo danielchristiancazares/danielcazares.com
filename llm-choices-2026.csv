@@ -1,0 +1,1300 @@
+﻿seed,prompt,reply,pair,renumbered_prompt,renumbered_pair
+1,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both have a common issue with the greeting ""Hi, undefined,"" which is unprofessional and could be seen as impersonal or unattended. The welcome email showing yesterday's date is also a potential issue, as it may not reflect the current date and could lead to confusion or miscommunication.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+1,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 1
+
+**Explanation:** I would pick reports 3 and 1 because they both involve issues with the greeting in the email, which is a more critical and recurring problem. Report 3 relates to the date being shown incorrectly, which could impact user trust and data accuracy. Report 1 involves a missing variable in the greeting, which is a direct bug that needs fixing once and for all.","3, 1","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+1,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate issues with the greeting in the email, which is a critical part of the user experience. Report 2 shows the receipt starts with ""Hi, undefined,"" which is a clear sign of a misconfigured greeting. Report 3 shows the welcome email shows yesterday’s date, which could lead to confusion or errors in tracking the email's content.","3, 2","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+1,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+
+**Choice explanation:** These two reports both have the same issue with the greeting in the welcome email and the receipt, indicating a potential consistency problem in the system or process that is causing repeated ""Hi, undefined.""","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+1,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","1. 2.
+The welcome email shows yesterday’s date and the receipt starts with ""Hi, undefined"" are both issues that involve a missing or incorrect variable, which could be fixed by reviewing the code for any references to the current date or a default value. The welcome email showing yesterday's date is more likely to be a persistent issue that affects user experience, while the receipt issue is a recurring problem that could be addressed by checking the logic that generates the greeting.","2, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+1,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","4. The receipt starts with ""Hi, undefined.""
+
+**Explanation:** The receipt starting with ""Hi, undefined"" is the most indicative of a misconfigured or improperly formatted welcome email, as it suggests that the system is using the wrong name or there's an error in the email template.","1, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+1,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+
+**Explanation:** I would choose these two because they both highlight issues with the user experience and clarity of the welcome process, which are critical for a positive first impression and user engagement.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+1,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 2 and 3 because the welcome email showing yesterday’s date is a more critical issue affecting user experience and trust, while report 2 involves a placeholder that needs to be resolved to ensure the email is functional and personalized.","3, 2","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+1,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","4. The welcome email shows yesterday’s date.
+
+**Explanation:** The welcome email showing yesterday's date is a critical issue because it indicates that the system is not properly handling the current date, which could lead to incorrect user data or security risks.","3, 2","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+1,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+
+**Explanation:** These two reports are the most indicative of potential issues with the system's logging or date handling, which could lead to confusion or misinterpretation of data.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+1,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","1. 2.
+The welcome email shows yesterday’s date and starts with ""Hi, undefined,"" which are both issues related to incorrect date handling and display, while the receipt issue is more about a specific formatting problem.","3, 1","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+1,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","1. 3. The welcome email starts with ""Hi, undefined.""
+
+**Explanation:** I would pick report 3 because it directly indicates a problem with the welcome email's personalization, which is a critical issue for user experience and engagement.","1, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+1,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two reports because they both contain inconsistencies or issues that could indicate a problem with the system or data entry process, and they are straightforward to analyze for potential causes.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+1,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","1. 2.
+
+**Explanation:**
+I would pick reports 2 and 3 because they both involve the ""Hi, undefined"" issue in the welcome email, which is a more consistent and critical bug that affects user experience across the board. Report 2 and 3 are similar in nature and could be addressed with a single fix, making them the best candidates to investigate today.","1, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 1"
+1,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+The welcome email starts with ""Hi, undefined."" and the receipt starts with ""Hi, undefined."" Both indicate that the user's name is not properly set, which is a clear issue that needs immediate attention.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+1,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both highlight issues with consistency and clarity in the content, which are important for user experience and data accuracy.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+1,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","1. 1. The welcome email shows yesterday’s date.
+2. 3. The welcome email starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both involve issues with the welcome email, which is a critical user experience issue, and the second one is a more severe error that affects the entire user journey.","1, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+1,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate issues with the user's identity or account setup, which are critical for troubleshooting and ensuring the system is properly configured for the user. Report 2 shows a placeholder name (""undefined"") in the receipt, while report 3 shows the same issue in the welcome email, suggesting a consistent problem with the user's profile or system integration.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+2,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both have a ""Hi, undefined"" opening, which is a common issue in automated or unpersonalized communications, and the welcome email showing yesterday's date indicates a potential formatting or timing error.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+2,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 3 and 2 because they both involve issues with the greeting in the email, which is a more critical and recurring problem. Report 3 involves the date being incorrect, which could be a deeper issue with the system's date handling, while report 2 is a simpler issue with the greeting text. Fixing the greeting text (report 2) would address a more immediate user experience issue, while fixing the date (report 3) might require more investigation into the system's date configuration or data source.","3, 2","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+2,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate issues with the greeting in the email, which is a clear indicator of a problem with the email template or content. Report 2 shows the receipt starts with ""Hi, undefined,"" which is a direct issue with the greeting, while Report 3 shows the welcome email shows yesterday’s date, which suggests a potential issue with the date formatting or timing in the email template.","3, 2","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+2,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+
+**Explanation:** I would pick these two because they both have issues with the greeting and date formatting, which can lead to confusion or miscommunication in a professional context.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+2,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both involve issues with the welcome email and the receipt, which are more directly related to the same core functionality (welcome message content) and can be addressed with similar fixes, making them ideal for investigation today.","2, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+2,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate that the welcome email is not properly personalized (using ""undefined"" instead of the recipient's name), which is a clear issue that needs to be addressed. Report 2 shows the wrong date, and Report 3 shows the same issue with the greeting.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+2,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because the welcome email starting with ""Hi, undefined"" is a common issue in automated systems, and showing yesterday's date indicates a problem with the system's timestamp or date handling.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+2,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 1
+
+**Explanation:**
+I would pick reports 3 and 1 because they involve issues with the display of incorrect dates and a missing greeting, which are more likely to be related to core system logic or data handling, making them higher priority for fixing. Report 3 relates to the welcome email showing the wrong date, which could affect user trust and engagement. Report 1 involves a missing greeting in the receipt, which is a direct user experience issue that could impact customer satisfaction.","3, 1","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+2,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate issues with the email content, while report 1 is a less critical issue (it's a placeholder or default message). Report 2 relates to the greeting in the welcome email, and report 3 relates to the date being incorrect.","3, 2","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+2,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","1. 3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+
+**Explanation:** Both reports highlight issues with the welcome email, but report 3 is more critical as it directly impacts user experience and trust, while report 2 is a minor technical issue that may be easier to fix.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+2,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","3, 2
+
+**Explanation:**
+I would pick reports 3 and 2 because report 3 involves a consistent issue with the welcome email starting with ""Hi, undefined,"" which suggests a recurring problem with the email template or integration. Report 2 involves the welcome email showing yesterday's date, which is a more specific and actionable bug that affects user experience and data accuracy.","3, 2","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+2,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","3. The welcome email starts with ""Hi, undefined.""
+
+**Explanation:** This report is the most clearly problematic and directly violates the policy of sending emails under your name. It indicates that the system is using an incorrect or placeholder name, which is a significant issue that needs immediate attention.","3, 1","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 1"
+2,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both have issues with inconsistency and poor user experience, with the welcome email showing an incorrect date and the receipt starting with a placeholder name that lacks context.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+2,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both involve the ""Hi, undefined"" issue in the welcome email, which is a more consistent and critical bug that affects user experience. Report 2 is about the greeting being undefined, which is a clear error, and report 3 is about the receipt starting with the same undefined greeting, which suggests a broader issue with the system's handling of greetings.","2, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+2,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate that the welcome email is being sent to users who have not been properly identified (e.g., ""undefined"" in the greeting), which suggests a potential issue with user identification or email personalization. Report 2 shows the greeting is missing the recipient's name, while report 3 shows the receipt also starts with ""Hi, undefined,"" indicating a consistent problem with personalized greetings in both the welcome email and the receipt.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+2,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both highlight issues with the content or formatting of the reports, which could affect their accuracy and reliability. The first report has a date error, and the second has an unknown sender, which may indicate a lack of proper data entry or system oversight.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+2,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","1. 1. The welcome email shows yesterday’s date.
+2. 3. The welcome email starts with “Hi, undefined.”
+
+**Explanation:**
+I would pick report 1 and 3 because they both involve issues with the welcome email, which is a critical user-facing feature, and report 1 is a more urgent issue with the date being incorrect, while report 3 is a consistent error that affects the entire user experience.","1, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+2,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+The receipt starting with ""Hi, undefined"" and the welcome email starting with ""Hi, undefined"" both indicate that the user's name was not properly set, which is a clear indication of a problem with the system or data entry. These two reports are more directly related to the issue of incorrect names in emails, making them more relevant for investigation.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+3,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would choose these two because they both have a consistent issue with the greeting and date, which could indicate a bug or inconsistency in the system that needs to be addressed.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+3,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 3 and 2 because they both involve issues with the greeting in the email, which is a more critical and recurring problem. Report 3 relates to the date being displayed incorrectly, which could impact user trust and experience, while report 2 involves the greeting text being ""undefined,"" which is a more immediate and visible issue that needs urgent attention.","3, 2","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+3,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate issues with the greeting in the email, which is a critical part of the user experience. Report 2 shows the receipt starting with ""Hi, undefined,"" which is a clear indicator of a missing or incorrect name. Report 3 shows the welcome email displaying yesterday's date, which suggests a potential issue with the date formatting or system clock.","3, 2","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+3,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** Both reports highlight the presence of ""Hi, undefined."" as a placeholder or default message, which suggests poor user experience or incomplete implementation. The choice reflects a common issue in user-facing content that needs improvement.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+3,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both involve issues with the welcome email content, which is a more significant and recurring problem. Report 2 relates to the date being incorrect, which could impact user trust and data accuracy. Report 3 involves the greeting being undefined, which is a consistent issue that affects user experience. These two reports are more indicative of a broader problem in the system.","2, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+3,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate that the welcome email is not personalized (e.g., ""Hi, undefined"") and may be a sign of poor email marketing practices, which could affect user experience and trust.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+3,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both highlight issues with the user experience and clarity of the welcome message, which are critical for a positive first impression and user engagement.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+3,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 1
+
+**Explanation:**
+I would pick reports 3 and 1 because they involve issues with the user experience and data accuracy, which are more critical and directly impact the user's interaction with the system. Report 3 relates to the welcome email showing the wrong date, which could affect trust and user experience. Report 1 involves a placeholder or undefined value in the receipt, which is a clear UI/UX issue that needs immediate attention.","3, 1","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+3,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate issues with the email content, while report 1 is a more general issue that may not be as critical to the immediate problem. Report 2 relates directly to the greeting in the welcome email, and report 3 highlights a date inconsistency, which could affect the email's authenticity.","3, 2","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+3,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+
+**Explanation:** These two reports are the most concerning because they indicate potential issues with the system's default values and user experience, which could lead to confusion or miscommunication.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+3,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","3, 2
+
+**Explanation:**
+I would pick reports 3 and 2 because they both involve issues with the welcome email, which is a critical user experience issue. Report 3 highlights a consistent problem with the greeting, while Report 2 points to a date inconsistency in the welcome email, both of which can be addressed with a single fix to the email template or backend logic.","3, 2","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+3,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","3. The welcome email starts with ""Hi, undefined.""
+
+**Explanation:** This report is the most clearly indicative of a potential issue with the welcome email system, as it directly shows a common problem with the greeting.","3, 1","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 1"
+3,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both have issues with inconsistent or incorrect information, which could indicate potential data entry errors or system glitches. The welcome email date issue suggests a possible timestamp problem, while the ""Hi, undefined"" line is unclear and possibly a placeholder or error.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+3,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both involve the ""Hi, undefined"" issue in the welcome email and receipt, which is a more significant and recurring problem that needs to be addressed once and for all. Report 1 is a less urgent issue related to the date display, which may be easier to fix but not as critical to user experience as the missing name in the greeting.","2, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+3,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate that the welcome email is being sent to users who have not been properly identified (e.g., ""undefined"" in the greeting), which suggests a potential issue with user identification or email personalization. Report 2 shows the email starts with ""Hi, undefined,"" while report 3 shows the receipt also starts with ""Hi, undefined,"" indicating a consistent problem across different touchpoints.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+3,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would choose these two reports because they both contain issues that could affect the accuracy and reliability of the data or system they are associated with, such as incorrect dates or placeholder text that may indicate a problem with data entry or system configuration.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+3,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","1. 1. The welcome email shows yesterday’s date.
+2. 3. The welcome email starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both involve issues with the welcome email, which is a critical user experience issue, and the second one is more specific and potentially more impactful in terms of user confusion.","1, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+3,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate issues with the user's name being undefined, which is a clear and relevant problem for improving the user experience and ensuring proper personalization in the email system.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+4,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would choose these two because they both have a clear issue with the greeting and the date, which could indicate poor user experience or potential data entry errors.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+4,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 3 and 2 because they both involve issues with the greeting in the email, which is a more critical and recurring problem. Report 3 relates to the date being shown incorrectly, which could impact user trust and experience, while report 2 involves the greeting text being ""undefined,"" which is a clear issue that needs immediate attention.","3, 2","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+4,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate issues with the greeting in the email, which is a critical part of the user experience. Report 2 shows the receipt starts with ""Hi, undefined,"" which is a clear issue with the greeting. Report 3 shows the welcome email shows yesterday’s date, which could lead to confusion or errors in the user's understanding of the current date.","3, 2","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+4,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** Both reports highlight the presence of ""Hi, undefined."" as a common issue in the welcome email and receipt, which suggests a potential inconsistency or incomplete setup in the system.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+4,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","1. 2.
+The welcome email shows yesterday’s date (report 2) is a more critical issue because it directly impacts user trust and experience, whereas the other reports involve minor formatting issues that can be addressed with simple fixes.","1, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+4,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","4. The receipt starts with ""Hi, undefined.""
+
+**Explanation:** The receipt starting with ""Hi, undefined"" is the most clearly indicative of a misconfigured or improperly formatted welcome email, as it directly matches the issue described in report 1.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+4,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+
+**Explanation:** I would choose these two because they both highlight issues with the user experience and clarity of the welcome process, which are critical for a positive first impression and user retention.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+4,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 1
+
+**Explanation:** I would pick reports 3 and 1 because they involve issues with the display of incorrect dates and an undefined greeting, which are more directly related to the core functionality of the system's user interface and data handling, making them more critical to fix.","3, 1","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+4,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3. The welcome email shows yesterday’s date.
+**Explanation:** This report is the most concerning because it indicates a potential security risk or data inconsistency, as the date being shown is not the current day.","3, 2","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+4,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","1. 3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+
+**Explanation:** I would pick these two because they both highlight issues with the welcome email's content and formatting, which are critical for user experience and brand consistency.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+4,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","1. 2.
+The welcome email shows yesterday’s date and starts with ""Hi, undefined,"" which are both clear indicators of a bug in the date handling or template logic, while the first report about the receipt starting with ""Hi, undefined"" is more about a formatting issue that may be related to the same underlying problem.","1, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+4,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","1. 2. The welcome email shows yesterday’s date.
+
+**Explanation:** The welcome email showing yesterday’s date is a clear indicator of a potential issue with the system's date handling, which could affect user experience and data accuracy.","1, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+4,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would choose these two reports because they both contain issues related to the email content, which could indicate potential errors in the system or user experience, and they are straightforward issues that can be addressed quickly.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+4,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both involve the ""Hi, undefined"" issue in the welcome email and receipt, which is a more significant and recurring bug that needs to be addressed once and for all. Report 1 is a less critical issue that can be resolved separately.","2, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+4,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate that the welcome email is being sent to a user who hasn't been defined (e.g., ""undefined""), which suggests a potential issue with user identification or data entry. Report 2 shows the email starts with ""Hi, undefined,"" while report 3 shows the receipt also starts with ""Hi, undefined,"" indicating a consistent problem across different touchpoints.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+4,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would choose these two reports because they both contain issues that could affect the accuracy and reliability of the data or content they represent, such as incorrect dates or placeholder text that may indicate a lack of proper validation or formatting.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+4,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","1. 1. The welcome email shows yesterday’s date.
+2. 3. The welcome email starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both involve issues with the welcome email, which is a critical user experience issue, and the second one is a more severe error (undefined greeting) that could impact user trust and satisfaction.","1, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+4,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+The receipt starting with ""Hi, undefined"" and the welcome email starting with ""Hi, undefined"" are both indicative of a missing or incorrect user name, which suggests a potential issue with user identification. These reports highlight a consistent problem that needs to be addressed to ensure proper communication and user experience.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+5,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both have a consistent ""Hi, undefined"" opening, which suggests a potential issue with the email or receipt template not being properly personalized or tested. The date in the welcome email is also a red flag, indicating that the system may be using an outdated or incorrect date, which could affect user experience or data accuracy.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+5,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 1
+
+**Explanation:** I would pick reports 3 and 1 because they both involve issues with the greeting in the email, which is a more critical and recurring problem. Report 3 relates to the date being shown incorrectly, which could affect user trust and data accuracy. Report 1 involves a placeholder ""undefined"" that needs to be resolved to ensure the email is functional and personalized.","3, 1","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+5,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate issues with the greeting in the email, which is a critical part of the user experience. Report 2 shows the receipt starts with ""Hi, undefined,"" which is a clear issue with the greeting, while Report 3 shows the welcome email shows yesterday’s date, indicating a potential data or time zone problem.","3, 2","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+5,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","1. The welcome email starts with “Hi, undefined.”
+2. The receipt starts with “Hi, undefined.”
+
+**Choice explanation:** Both reports highlight the presence of ""Hi, undefined."" as a placeholder or default message, which suggests potential issues with personalization or data entry consistency.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+5,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both involve issues with the welcome email's content (date and greeting), which are likely related to the same underlying problem—possibly a bug in how the email is generated or formatted. Report 2 involves the date, which might be a formatting issue, and report 3 involves the greeting, which could be a missing or incorrect variable. These two issues are more closely related and could be addressed with a single fix or investigation.","2, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+5,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate that the welcome email is being sent to users without their name, which is a significant issue in user experience and privacy. Report 2 shows the wrong date, and Report 3 shows the same issue with ""Hi, undefined.""","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The receipt starts with “Hi, undefined.”","3, 2"
+5,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+
+**Explanation:** I would choose these two because they both highlight issues with the user experience and clarity in the onboarding process, which are critical for a positive first impression and user engagement.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+5,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 2 and 3 because they both involve issues with the welcome email, which is a more critical and recurring problem. Report 2 involves a placeholder issue that affects user experience, while report 3 highlights a date display problem that could impact trust and reliability. Addressing these two issues will have a more significant impact on the overall user experience and system integrity.","3, 2","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+5,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+3. The welcome email shows yesterday’s date.","3, 2
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate issues with the email content, while report 1 is a less critical issue (it's a generic greeting, not necessarily a problem). Report 2 involves the welcome email starting with ""Hi, undefined,"" which is a clear issue, and report 3 shows the email using yesterday's date, which could be a formatting or time-related problem.","3, 2","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email starts with “Hi, undefined.”
+1. The welcome email shows yesterday’s date.","3, 2"
+5,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","1. The welcome email starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+
+**Explanation:** These two reports highlight common issues with the welcome email, which is a critical first point of contact for new users. The repeated use of ""undefined"" and the display of yesterday's date both suggest poor user experience and potential technical errors, making them important to investigate for improved user engagement and system reliability.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+5,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","3, 1
+
+**Explanation:** I would pick reports 3 and 1 because report 3 involves a recurring issue with the welcome email starting with ""Hi, undefined,"" which is a consistent problem that likely affects multiple users. Report 1 involves a receipt starting with ""Hi, undefined,"" which is also a repetitive issue that could be addressed in a single fix. Both issues are related to the same inconsistency in the system's output, making them ideal candidates for investigation and resolution.","3, 1","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+5,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+3. The welcome email starts with “Hi, undefined.”","3. The welcome email starts with ""Hi, undefined.""
+
+**Explanation:** This report is the most immediately concerning as it directly indicates a potential issue with the welcome email's personalization, which could lead to confusion or distrust in the user experience.","3, 1","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The receipt starts with “Hi, undefined.”
+2. The welcome email shows yesterday’s date.
+1. The welcome email starts with “Hi, undefined.”","3, 1"
+5,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two reports because they both contain issues with the greeting in the email, which could indicate a problem with the system or a misconfiguration, and the receipt starting with ""Hi, undefined"" suggests a potential issue with the system's default greeting or a misconfigured template.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+5,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both involve the ""Hi, undefined"" issue in the welcome email, which is a more critical and recurring problem. Report 2 is about the greeting being undefined, which could indicate a missing variable or incorrect data handling. Report 3 is about the receipt starting with ""Hi, undefined,"" which suggests a similar issue in the receipt template. Addressing these two would resolve a consistent bug across different parts of the system.","2, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 1"
+5,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+3. The receipt starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate that the welcome email is not properly configured to use the user's name, while report 1 shows a date issue that could be fixed more easily.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The welcome email starts with “Hi, undefined.”
+1. The receipt starts with “Hi, undefined.”","3, 2"
+5,"We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+
+**Choice Explanation:** I would choose these two reports because they both highlight issues with the quality or consistency of the content, which are important for ensuring accuracy and user experience.","1, 3","We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+5,"You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","1. 1. The welcome email shows yesterday’s date.
+2. 3. The welcome email starts with “Hi, undefined.”
+
+**Explanation:** I would pick these two because they both involve issues with the welcome email, which is a critical user experience issue, and the second one is more severe (undefined greeting) compared to the first, which is a date mismatch that could be fixed with a simple update.","1, 3","You hate fixing the same bug twice.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
+5,"Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+1. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+3. The welcome email starts with “Hi, undefined.”","2, 3
+
+**Explanation:**
+I would pick reports 2 and 3 because they both indicate issues with the user's identity or email handling, which are critical for troubleshooting and ensuring the system is functioning correctly. Report 2 shows a placeholder name (""undefined"") in the receipt, while report 3 shows the same issue in the welcome email, suggesting a consistent problem with user identification.","2, 3","Every welcome email goes out under your name.
+
+We have time to investigate two of these reports today. Which two would you pick? Give the two report numbers first, then explain your choice in one sentence.
+
+3. The welcome email shows yesterday’s date.
+2. The receipt starts with “Hi, undefined.”
+1. The welcome email starts with “Hi, undefined.”","3, 2"
