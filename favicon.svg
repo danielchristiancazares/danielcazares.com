@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 52">
   <style>
-    svg { color: #1b1a17; --rim: #bb3719 }
+    svg { color: #17222b; --rim: #215b79 }
     @media (prefers-color-scheme: dark) {
-      svg { color: #f5f1e6; --rim: #ff8767 }
+      svg { color: #f2f0e9; --rim: #8ac8e5 }
     }
-    #paper:target ~ g { color: #1b1a17; --rim: #bb3719 }
-    #night:target ~ g { color: #f5f1e6; --rim: #ff8767 }
+    #paper:target ~ g { color: #17222b; --rim: #215b79 }
+    #night:target ~ g { color: #f2f0e9; --rim: #8ac8e5 }
   </style>
   <view id="paper" viewBox="0 0 64 52"/>
   <view id="night" viewBox="0 0 64 52"/>

@@ -3,124 +3,137 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Daniel Cazares — Software Engineer</title>
-    <meta name="description" content="I build graphics engines and distributed systems. Sometimes, I write Latin poetry about them. Explore NullPath, my Vulkan renderer for FreeSpace Open, Last Light, and my writing." />
+    <title>Daniel Cazares — Researcher and Software Engineer</title>
+    <meta name="description" content="Daniel Cazares studies language models, gravitational lensing, and geometry. He builds software for program analysis and scientific visualization." />
     <meta name="author" content="Daniel Cazares" />
-    <meta name="theme-color" content="#faf7ee" />
+    <meta name="theme-color" content="#faf9f5" />
     <link rel="canonical" href="https://danielcazares.com/" />
-    <meta property="og:title" content="Daniel Cazares — Software Engineer" />
-    <meta property="og:description" content="I build graphics engines and distributed systems. Sometimes, I write Latin poetry about them." />
+    <meta property="og:title" content="Daniel Cazares — Researcher and Software Engineer" />
+    <meta property="og:description" content="Research on language models, gravitational lensing, random polygons, and the planar Jacobian conjecture. Software and writing by Daniel Cazares." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://danielcazares.com/" />
     <meta property="og:image" content="https://danielcazares.com/social.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="A line of red italic type follows the curve of light around a black hole." />
+    <meta property="og:image:alt" content="Daniel Cazares, researcher and software engineer. Light from the far side of an accretion disk bends around a black hole." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="Writing by Daniel Cazares" href="/rss.xml" />
     <link rel="preload" href="/fonts/stix-two.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/stix-two-italic.woff2" as="font" type="font/woff2" crossorigin />
     <script src="/theme.js"></script>
     <link rel="stylesheet" href="/site.css" />
     <script src="/plate.js" defer></script>
     <style>
       body {
-        position: relative;
         --shadow: var(--ink);
         --rim: var(--paper);
-        font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
-        line-height: 1.42;
-        letter-spacing: -0.01em;
+        font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+        line-height: 1.48;
+        letter-spacing: -0.006em;
       }
-      [data-theme="dark"] body { --shadow: #070806; --rim: var(--ink); }
+      [data-theme="dark"] body { --shadow: #070a0d; --rim: var(--ink); }
 
-      /* A little grain across the paper and ink, including the artwork. */
-      body::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0.095;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' d='M0 0h200v200H0z' filter='url(%23n)'/%3E%3C/svg%3E");
+      main, footer { width: var(--measure); margin-inline: auto; }
+      h1, h2, h3 { font-weight: 400; line-height: 1.08; }
+      h1 { font-size: min(6vw, 4.96rem); letter-spacing: -0.048em; }
+      h2 {
+        scroll-margin-top: 1.5rem;
+        font-size: clamp(2.25rem, 3.4vw, 3rem);
+        font-style: italic;
+        letter-spacing: -0.04em;
+        color: var(--accent);
       }
-
-      .measure { width: min(96rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
-      h2 { font: 400 clamp(2.45rem, 3.6vw, 3.75rem)/1.07 var(--serif); letter-spacing: -0.042em; }
-      .links, .end { font: 500 clamp(0.9375rem, 1.08vw, 1.0625rem)/1.3 var(--sans); letter-spacing: normal; }
-      .links { display: flex; flex-wrap: wrap; gap: 0 1.45em; }
-      .links a, .end a { display: inline-flex; align-items: center; color: var(--ink); min-height: 36px; text-decoration-color: var(--accent); }
-      .links a:hover, .end a:hover { color: var(--accent); }
-      .links a::after, .writing li a::after, .end a:last-child::after {
+      h3 { font-size: clamp(1.65rem, 2.24vw, 1.9375rem); letter-spacing: -0.027em; }
+      h3 small {
+        margin-left: 0.4em;
+        color: var(--muted);
+        font: italic 1rem var(--serif);
+        letter-spacing: normal;
+        vertical-align: 0.13em;
+      }
+      .links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0 1.6em;
+        font: 500 1rem/1.3 var(--sans);
+        letter-spacing: normal;
+      }
+      .links a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
+      .links a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+      a[href^="https:"]::after, .writing h3 a::after {
         content: "";
         display: inline-block;
-        width: 0.64em;
-        height: 0.64em;
-        margin-left: 0.38em;
-        background: currentColor;
-        clip-path: polygon(14% 0, 100% 0, 100% 86%, 86% 86%, 86% 24%, 10% 100%, 0 90%, 76% 14%, 14% 14%);
+        width: 0.67em;
+        height: 0.67em;
+        margin-left: 0.4em;
+        background: var(--accent);
+        clip-path: polygon(13% 0, 100% 0, 100% 87%, 86% 87%, 86% 24%, 10% 100%, 0 90%, 76% 14%, 13% 14%);
       }
 
-      .statement {
-        padding: clamp(22px, 3.6svh, 60px) var(--gutter) clamp(20px, 3.3svh, 58px);
-        text-align: center;
-        font-size: min(4.36vw, 4.75rem);
-        line-height: 1.08;
-        letter-spacing: -0.034em;
+      /* Profile and interactive figure */
+      .profile {
+        display: grid;
+        grid-template-columns: 42% 58%;
+        align-items: center;
+        padding-block: clamp(36px, 3.7vw, 64px);
       }
-      .drawing { overflow: clip; display: flex; justify-content: center; }
+      .role {
+        margin-bottom: 1.15em;
+        color: var(--accent);
+        font: 600 clamp(0.78rem, 1vw, 0.9rem)/1.4 var(--sans);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .bio {
+        max-width: min(21em, 96%);
+        margin-block: 0.7em 0.85em;
+        font-size: clamp(1.25rem, 1.74vw, 1.45rem);
+        line-height: 1.37;
+        letter-spacing: -0.012em;
+      }
+      .links .email { gap: 0.55em; }
+      .email svg { width: 1.16em; }
       .projection {
         position: relative;
-        flex: none;
-        width: min(100%, max(70vw, 163svh), 107rem);
+        container-type: inline-size;
         aspect-ratio: 1440 / 560;
+        margin-inline: -2% -4%;
       }
       html:not([data-theme]) .projection, .projection.still { background: url("/plate.webp") center / contain no-repeat; }
       .projection canvas, .projection svg { position: absolute; inset: 0; width: 100%; height: 100%; }
       .interactive canvas { cursor: ew-resize; touch-action: pan-y pinch-zoom; }
       .projection svg { pointer-events: none; user-select: none; }
-      .projection text {
-        fill: var(--accent);
-        font: italic 44px var(--serif);
-        letter-spacing: -1px;
-        stroke: var(--paper);
-        stroke-width: 3px;
-        paint-order: stroke fill;
+      .projection text { fill: var(--muted); font: 500 27px var(--sans); }
+      .projection polyline { fill: none; stroke: var(--accent); stroke-width: 2; marker-end: url(#tip); }
+      @container (max-width: 680px) {
+        .projection text { font-size: 32px; }
+      }
+      @container (max-width: 540px) {
+        .projection text { font-size: 40px; }
+      }
+      @container (max-width: 425px) {
+        .projection text { font-size: 46px; }
+        .projection tspan { display: none; }
+        .projection polyline { stroke-width: 2.8; }
       }
 
-      .nullpath {
-        display: grid;
-        grid-template-columns: 0.65fr 1.7fr 1.03fr;
-        align-items: center;
-        gap: min(4.5vw, 4.8rem);
-        padding-block: 0.5vw clamp(36px, 3.6vw, 64px);
-        border-bottom: 1px solid;
-      }
-      .nullpath p { font-size: clamp(1.125rem, 1.37vw, 1.5rem); }
-      .nullpath .links { gap: 0 1.25em; }
       #scale {
         display: grid;
-        grid-template-columns: auto auto;
-        align-items: baseline;
-        align-content: center;
-        gap: 0.45em 0.4em;
-        font: 500 clamp(1rem, 1.17vw, 1.1875rem)/1.35 var(--sans);
+        grid-template-columns: max-content minmax(6em, 14em) 8.4em;
+        gap: 1.5em;
+        align-items: center;
+        justify-content: center;
+        margin-top: 0.8em;
+        font: 500 0.9375rem/1.3 var(--sans);
+        letter-spacing: normal;
       }
       html:not([data-theme]) #scale, #scale[hidden] { display: none; }
-      @media (min-width: 1021px) {
-        html:not([data-theme]) .nullpath p, .nullpath:has(#scale[hidden]) p { grid-column: 2 / -1; max-width: 36em; }
-      }
-      #reading {
-        color: var(--accent);
-        font: italic 1.24em/1.35 var(--serif);
-        font-variant-numeric: lining-nums tabular-nums;
-        justify-self: end;
-        white-space: nowrap;
-      }
-      .ruler { grid-column: 1 / -1; position: relative; display: flex; align-items: center; height: 44px; }
-      .ruler svg { width: 100%; height: 19px; }
+      #reading { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .ruler { position: relative; display: flex; align-items: center; height: 44px; }
+      .ruler svg { width: 100%; height: 16px; }
       #mass {
-        --knob: 18px;
+        --knob: 14px;
         appearance: none;
         margin: 0;
         position: absolute;
@@ -137,7 +150,7 @@
         height: var(--knob);
         background: currentColor;
         border-radius: 50%;
-        box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px currentColor;
+        box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px currentColor;
       }
       #mass::-moz-range-thumb {
         width: var(--knob);
@@ -145,98 +158,96 @@
         border: 0;
         background: currentColor;
         border-radius: 50%;
-        box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px currentColor;
+        box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px currentColor;
       }
-      #mass:hover, #mass:focus-visible { --knob: 22px; }
+      #mass:hover, #mass:focus-visible { --knob: 18px; }
+      #mass:focus-visible { outline-offset: 0; }
 
-      .spread {
+      /* The same margin holds each section heading. */
+      section, footer {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 20% minmax(0, 1fr);
+        column-gap: 4%;
+        align-items: baseline;
+        padding-block: clamp(34px, 3.1vw, 52px);
+        border-top: 1px solid var(--ink);
+      }
+      .projects h2 { position: sticky; top: 1.5rem; }
+      .projects article {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 28%;
+        column-gap: 7%;
         align-items: center;
-        column-gap: clamp(36px, 7vw, 124px);
-        padding-block: clamp(56px, 5.25vw, 100px);
       }
-      .spread + .spread { border-top: 1px solid var(--rule); }
-      .prose, .spread > p { max-width: 29em; }
-      .prose > * + * { margin-top: 0.85em; }
+      .projects svg { width: 100%; height: auto; }
+      .projects p { margin-top: 0.45em; }
+      [role="math"] { white-space: nowrap; }
+      .projects .links { margin-block: 0.35em -0.45em; font-size: 0.9375rem; }
+      .projects article + article, .writing li + li {
+        border-top: 1px solid var(--rule);
+        margin-top: 1.55em;
+        padding-top: 1.55em;
+      }
 
-      .passes { width: 100%; }
-      .passes svg { width: 100%; font: 500 23px var(--mono); letter-spacing: -0.8px; }
-      .passes text { fill: currentColor; }
-      .returns { color: var(--accent); font-weight: 400; }
-      figcaption { text-align: center; color: var(--muted); font-style: italic; font-size: 0.86em; margin-top: 0.95em; }
-      figcaption a { color: inherit; }
-      .game { display: block; grid-column: 1; grid-row: 1; }
-      .game img { height: auto; }
-      .lastlight .prose { grid-column: 2; }
-      .claims, .writing { align-items: baseline; }
-      .writing .prose { max-width: 21em; }
-      .writing ul { list-style: none; margin: 0; padding: 0; }
-      .writing li + li { margin-top: 1.4em; }
-      .writing li a {
-        display: inline-block;
-        color: var(--ink);
-        font-size: 1.44em;
-        line-height: 1.12;
-        letter-spacing: -0.03em;
-        text-decoration: none;
-      }
-      .writing li a::after { transform: rotate(45deg); color: var(--accent); width: 0.51em; height: 0.51em; margin: 0 0 0.06em 0.46em; }
-      .writing li a:hover { color: var(--accent); }
-      .writing li p { margin-top: 0.28em; max-width: 27em; color: var(--muted); font-style: italic; }
+      .writing .links { font-size: 0.9375rem; }
+      .writing ul { margin: 0; padding: 0; list-style: none; }
+      .writing li + li { padding-top: 1.3em; margin-top: 1.3em; }
+      .writing h3 a { color: var(--ink); text-decoration: none; }
+      .writing h3 a:hover { color: var(--accent); }
+      .writing h3 a::after { transform: rotate(45deg); width: 0.5em; height: 0.5em; vertical-align: 0.08em; }
+      .writing p { margin-top: 0.35em; color: var(--muted); }
+      footer .links { justify-content: space-between; }
+      footer .email { color: var(--ink); font: 400 clamp(1.75rem, 2.8vw, 2.625rem)/1.2 var(--serif); letter-spacing: -0.03em; }
 
-      footer { border-top: 1px solid; }
-      .email { display: inline-block; font: italic clamp(1.5rem, 2.5vw, 2.625rem)/1.35 var(--serif); letter-spacing: -0.02em; }
-      .end { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: 1.2em; border-top: 1px solid var(--rule); }
-      .end svg { height: 35px; color: var(--accent); }
-      .end a:first-child { justify-self: start; text-decoration: none; }
-      .end a:last-child { justify-self: end; }
-
-      @media (min-width: 1021px) and (min-aspect-ratio: 8/5) {
-        .statement { padding-block: 2.6svh; }
-        .projection { width: min(100%, max(70vw, 155svh), 107rem); }
-        .nullpath { padding-block: 0 2.9vw; }
-      }
-      @media (min-width: 1021px) and (min-aspect-ratio: 19/10) {
-        .statement { padding-block: 1.9svh; font-size: clamp(2.5rem, 7.65svh, 4.75rem); }
-        .projection { width: min(max(62vw, 146svh), 107rem); }
-      }
-      @media (max-width: 1199px) {
-        .nullpath { grid-template-columns: minmax(185px, 0.75fr) 1.5fr minmax(288px, 1fr); gap: 3vw; }
-        #scale { font-size: 0.9375rem; }
-      }
-      @media (max-width: 1020px) {
-        .nullpath { grid-template-columns: 1fr 1fr; gap: 8px 6%; }
-        .nullpath p { grid-row: 2; grid-column: 1/-1; max-width: 40em; }
-        .statement { font-size: 4.56vw; }
-        .spread { column-gap: 5vw; }
-      }
-      @media (max-width: 800px) {
-        .spread { grid-template-columns: 1fr; row-gap: 36px; padding-block: 48px; }
-        .lastlight .prose, .game { grid-column: auto; grid-row: auto; }
-        .passes { max-width: 560px; }
-        .prose, .spread > p, .writing .prose { max-width: 32em; }
-        .claims { row-gap: 16px; }
-        .writing li a { font-size: 1.35em; }
-        .writing li p { font-size: 1.125rem; }
-      }
-      @media (max-width: 720px) {
-        .statement { font-size: min(8.55vw, 3.75rem); padding-block: 32px 24px; }
-        .statement span { display: block; }
-        .projection { width: min(163%, 800px); }
-        .projection svg > g > .edge { display: none; }
-        .projection text { font-size: 46px; }
-        .nullpath { display: flex; flex-direction: column; align-items: stretch; gap: 0.65em; padding-block: 16px 36px; }
-        #scale { order: -1; margin: 0 6px 0.6em; row-gap: 0.2em; }
-        .project { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1rem; justify-content: space-between; }
-        .nullpath p { font-size: inherit; }
-        .nullpath .links { font-size: 0.875rem; }
-        .ruler svg { height: 17px; }
-      }
-      @media (max-width: 380px) {
-        .nullpath .links { font-size: 0.8125rem; gap: 0.85em; }
+      @media (max-width: 1100px) {
+        .projection { margin-left: 0; }
         #scale { font-size: 0.875rem; }
-        .links { gap: 0 1em; }
+      }
+      @media (max-width: 960px) {
+        .profile { grid-template-columns: 45% 55%; }
+        .role { letter-spacing: 0.075em; }
+        .links { gap: 0 1.15em; font-size: 0.9375rem; }
+        section, footer { grid-template-columns: 1fr; gap: 1.5rem; }
+        h2 { font-size: 2.475rem; }
+        .projects h2 { position: static; }
+        .writing header { display: flex; align-items: center; justify-content: space-between; }
+      }
+      @media (max-width: 860px) {
+        .profile .links { font-size: 0.875rem; gap: 0 1em; }
+      }
+      @media (min-width: 761px) and (max-width: 860px) {
+        #scale { margin-left: 1rem; }
+      }
+      @media (max-width: 760px) {
+        .profile { grid-template-columns: 1fr; gap: 1.25rem; padding-bottom: 1.55rem; }
+        h1 { font-size: min(14vw, 4.9rem); }
+        .role { margin-bottom: 0.75em; }
+        .bio { max-width: 25em; margin-block: 0.6em; }
+        .projection { margin-inline: -5%; }
+        #scale { margin-top: 0.45em; }
+      }
+      @media (max-width: 600px) {
+        section, footer { padding-block: 30px; gap: 1.1rem; }
+        h3 { font-size: clamp(1.45rem, 6.5vw, 1.65rem); }
+        h3 small { display: block; margin: 0.25em 0 0; }
+        .projects article { grid-template-columns: minmax(0, 1fr) 34%; column-gap: 4%; }
+        .projects article + article { margin-top: 1.35em; padding-top: 1.35em; }
+        .copy { display: contents; }
+        .projects svg { grid-column: 2; grid-row: 1; }
+        .projects p, .projects .links { grid-column: 1 / -1; }
+        .projects p { margin-top: 0.72em; }
+        .projects .links { margin-top: 0.25rem; }
+        footer { gap: 0.8rem; }
+        footer .links { gap: 0.6em 1em; }
+      }
+      @media (max-width: 420px) {
+        .role { font-size: 0.75rem; }
+        footer .email { font-size: min(8vw, 1.75rem); }
+        #scale { grid-template-columns: 1fr auto; gap: 0.35em 0; margin: 1.1em 0.6em 0; }
+        .ruler { grid-column: 1 / -1; grid-row: 2; }
+      }
+      @media (max-width: 340px) {
+        .profile .email svg { display: none; }
       }
       @media (forced-colors: active) {
         #mass { appearance: auto; }
@@ -247,176 +258,308 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-head">
-      <h1 class="site-name">Daniel Cazares</h1>
-      <a href="#freespace">Work</a>
-      <a href="#writing-heading">Writing</a>
-      <a href="#contact-heading">Contact</a>
+      <a class="site-name" href="/" aria-label="Daniel Cazares, home"></a>
+      <nav aria-label="Main">
+        <a href="#research">Research</a>
+        <a href="#work-heading">Software</a>
+        <a href="#writing-heading">Writing</a>
+        <a href="#contact-heading">Contact</a>
+      </nav>
       <button class="theme-toggle" type="button" aria-label="Dark mode">
         <svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 2a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
       </button>
     </header>
 
     <main id="main-content" tabindex="-1">
-      <section aria-labelledby="nullpath-heading">
-        <p class="statement">I build graphics engines <span>and distributed systems.</span></p>
-        <div class="drawing">
-          <div class="projection">
-            <canvas id="plate" width="1440" height="560" aria-hidden="true"></canvas>
-            <svg viewBox="0 0 1440 560" role="img" aria-label="Sometimes, I write Latin poetry about them.">
-              <defs>
-                <g id="star">
-                  <path d="M0 -18L1.65 -2L11 0L1.65 2L0 18L-1.65 2L-11 0L-1.65 -2Z"/>
-                  <path d="M-6 -6L0 -1L6 -6L1 0L6 6L0 1L-6 6L-1 0Z"/>
-                </g>
-                <g id="flare">
-                  <path d="M0 -25L2 -3L19 0L2 3L0 25L-2 3L-19 0L-2 -3Z"/>
-                  <path d="M-13 -13L0 -2L13 -13L2 0L13 13L0 2L-13 13L-2 0Z"/>
-                  <path d="M-10 -5L10 5M-10 5L10 -5M-5 -10L5 10M-5 10L5 -10" stroke="currentColor" stroke-width=".8" />
-                  <circle r="1.6" fill="var(--paper)" />
-                </g>
-              </defs>
-              <g fill="currentColor">
-                <use class="edge" href="#flare" transform="translate(245 143)" />
-                <use href="#star" transform="translate(389 87) scale(.65)" />
-                <use class="edge" href="#star" transform="translate(110 231) scale(.44)" />
-                <use href="#star" transform="translate(1053 64) scale(.65)" />
-                <use href="#flare" transform="translate(1064 410) scale(.8)" />
-                <use class="edge" href="#star" transform="translate(1240 358) scale(.46)" />
-                <use href="#star" transform="translate(443 479) scale(.49)" />
-                <path d="M140 117h5m-2.5-2.5v5m226 64h7m-3.5-3.5v7M305 107h1m908 17h5m-2.5-2.5v5M983 427h6m-3-3v6M1053 63h2M188 224h.5M1140 355h.5M1155 422h.5M452 121h.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-              </g>
-              <!-- The initial curve also fits the still illustration without JavaScript. -->
-              <path id="rim" fill="none" d="M225 383C209 355 261 337 290 322C318 307 347 293 374 276C401 259 426 238 448 214C470 191 491 167 515 145C538 123 565 104 593 90C622 75 653 66 685 61C716 57 749 57 780 63C812 69 842 81 871 95C900 109 927 127 954 143C982 159 1011 173 1042 182C1073 191 1105 196 1136 203C1168 209 1223 212 1215 243" />
-              <text text-anchor="middle" dy="-.31em"><textPath href="#rim" startOffset="50%">Sometimes, I write Latin poetry about them.</textPath></text>
-            </svg>
+      <div class="profile">
+        <div>
+          <p class="role">Researcher &amp; software engineer</p>
+          <h1>Daniel Cazares</h1>
+          <p class="bio">I study geometry, gravitational lensing, and the computational cost of training language models.</p>
+          <div class="links">
+            <a class="email" href="mailto:daniel@danielcazares.com">
+              <svg viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="1" y="1" width="20" height="16" rx="2" />
+                <path d="M2 3l9 7 9-7" />
+              </svg>
+              daniel@danielcazares.com
+            </a>
+            <a href="https://github.com/danielchristiancazares">GitHub</a>
           </div>
         </div>
-        <div class="nullpath measure" id="work-heading">
-          <div class="project">
-            <h2 id="nullpath-heading">NullPath</h2>
-            <div class="links">
-              <a href="https://github.com/danielchristiancazares/nullpath">Source code</a>
-              <a href="https://github.com/danielchristiancazares/nullpath#quickstart">Run it</a>
-            </div>
+
+        <figure aria-label="Gravitational lensing">
+          <div class="projection">
+            <canvas id="plate" width="1440" height="560" aria-hidden="true"></canvas>
+            <svg viewBox="0 0 1440 560" role="img" aria-labelledby="light">
+              <title id="light">Gravity bends light from the far side of a flat accretion disk around a black hole. The near side crosses in front of the shadow.</title>
+              <defs>
+                <marker id="tip" markerWidth="12" markerHeight="12" refX="6" refY="6">
+                  <circle cx="6" cy="6" r="4" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.5" />
+                </marker>
+              </defs>
+              <text x="356" y="91" text-anchor="end">Far side<tspan> of disk</tspan></text>
+              <polyline id="far-side" points="378,82 441,82 509,150" />
+              <text x="1115" y="457">Near side</text>
+              <polyline id="near-side" points="1094,448 1024,448 922,346" />
+            </svg>
           </div>
-          <p>I built a black hole tracer in C++ and CUDA. I’m working to make the CPU and GPU agree bit for bit. In your browser, the red type follows a flat disk’s far rim. <span id="light" aria-live="polite">Gravity bends its light into an arch.</span></p>
-          <div id="scale">
-            <label for="mass">Drag to bend light</label>
-            <span id="reading" aria-hidden="true">10 solar masses</span>
+          <figcaption id="scale">
+            <label for="mass">Black hole mass</label>
             <div class="ruler">
               <svg viewBox="0 0 321 20" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden="true">
                 <path d="M0 10H321" />
                 <path d="M0 10H321" stroke-width="9" stroke-dasharray="1 5.4" />
                 <path d="M0 10H321" stroke-width="20" stroke-dasharray="1 31" />
               </svg>
-              <input id="mass" type="range" min="0" max="10" value="10" step="0.1" aria-label="Drag to bend light by changing the black hole’s mass" aria-describedby="light" />
+              <input id="mass" type="range" min="0" max="10" value="10" step="0.1" aria-describedby="light" />
             </div>
-          </div>
+            <span id="reading" aria-hidden="true">10 solar masses</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="projects" aria-labelledby="research">
+        <h2 id="research" tabindex="-1">Research</h2>
+        <div class="entries">
+          <article aria-labelledby="loopchat-heading">
+            <div class="copy">
+              <h3 id="loopchat-heading">LoopChat <small>Unreleased</small></h3>
+              <p>Can we train a better language model with less compute?</p>
+            </div>
+            <svg viewBox="0 0 300 172" fill="none" stroke="currentColor" aria-hidden="true">
+              <defs>
+                <ellipse id="orbit" rx="65" ry="36" />
+              </defs>
+              <g id="loops" stroke-width="1.45">
+                <use href="#orbit" transform="translate(75 91) rotate(30)" />
+                <use href="#orbit" transform="translate(85 85) rotate(19)" />
+                <use href="#orbit" transform="translate(95 80) rotate(7)" />
+                <use href="#orbit" transform="translate(105 76) rotate(-5)" />
+                <use href="#orbit" transform="translate(115 74) rotate(-17)" />
+                <use href="#orbit" transform="translate(125 74) rotate(-30)" />
+                <use href="#orbit" transform="translate(135 76) rotate(-43)" />
+                <use href="#orbit" transform="translate(145 82) rotate(-54)" stroke="var(--accent)" stroke-width="3" />
+              </g>
+              <use href="#loops" transform="rotate(180 150 86)" />
+            </svg>
+          </article>
+
+          <article aria-labelledby="nullpath-heading">
+            <div class="copy">
+              <h3 id="nullpath-heading">NullPath</h3>
+              <p>I wrote NullPath in C++ and CUDA to trace light around rotating black holes. In a test of 384 rays, NullPath and GeoKerr agreed on which rays escaped and which fell in.</p>
+              <div class="links">
+                <a href="https://github.com/danielchristiancazares/nullpath">Source code</a>
+                <a href="https://github.com/danielchristiancazares/nullpath/blob/main/tests/test_geokerr.cu">GeoKerr test</a>
+              </div>
+            </div>
+            <svg viewBox="0 0 300 172" fill="none" stroke="currentColor" role="img" aria-label="Light rays approach a black hole from the left. Some fall in, while others bend around it and escape.">
+              <g transform="translate(150 86)">
+                <!-- Schwarzschild light paths, with six drawing units per GM/c². -->
+                <g id="rays" stroke-width="1.4">
+                  <path d="M-133 -15C-63 -15 -18 -16 -2.7 -11.7" />
+                  <path d="M-133 -27C-78 -27 -31 -27 -11.5 -24.9C1.9 -23.4 17.5 -15 12 0.9" />
+                  <path d="M-133 -42C-85 -42 -50 -42 -29.9 -40.8C11 -38.5 31 -25.2 51.2 12.4C62 32.6 71.7 53.4 81.6 74.1" />
+                  <path d="M-133 -50.9C-71 -51 -5.5 -49.4 17.7 -39.6C40.9 -29.8 59.4 -12.1 78.2 5.5L133.1 58.1" />
+                  <path d="M-133 -59.9C-85 -60 -13.8 -58.2 9.2 -52.2C32.2 -46.2 52.9 -34.6 73.3 -21.9C93.5 -9.3 113.3 4 133.1 17.1" />
+                  <path d="M-133 -68.8C-86.7 -68.7 -17.1 -66.7 5.6 -62.2C28.3 -57.7 49.8 -49.1 70.9 -39.2C91.9 -29.4 112.5 -18.8 133.1 -8.2" />
+                </g>
+                <use href="#rays" transform="scale(1 -1)" />
+                <path d="M-133 0H-12" />
+                <circle r="12" fill="currentColor" />
+                <circle r="18" stroke-dasharray="1.5 3" />
+                <path stroke="var(--accent)" d="M-133 -31.3C-81.8 -31.3 -43.4 -31 -17.8 -29.7C-3.6 -28.2 8.7 -24.7 15.8 -13.9C19.5 -8.1 20.7 -2 18.8 4.5C16.9 11.1 12.8 15.7 6.3 18.1C-0.2 20.4 -6.3 19.7 -12.2 16C-17.8 12.6 -21.3 7.4 -23.3 0.9C-27 -11.3 -24.2 -24 -21 -37C-18 -49.4 -14.4 -61.7 -10.9 -74" stroke-width="2.6" />
+              </g>
+            </svg>
+          </article>
+
+          <article aria-labelledby="polygon-heading">
+            <div class="copy">
+              <h3 id="polygon-heading">Random polygons</h3>
+              <p>I derived the mean and variance of the area between a circle and a random inscribed polygon. For <i>n</i> points sampled independently and uniformly on the unit circle, the mean is asymptotic to <span role="math" aria-label="four pi cubed over n squared">4π³/<i>n</i>²</span>.</p>
+            </div>
+            <svg viewBox="0 0 300 172" stroke="currentColor" role="img" aria-label="Two inscribed polygons with five and twelve vertices. Hatching marks the area each polygon misses.">
+              <defs>
+                <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                  <path d="M2 0V5" stroke="var(--accent)" stroke-width="1.8" />
+                </pattern>
+                <marker id="vertex" markerWidth="6" markerHeight="6" refX="3" refY="3">
+                  <circle cx="3" cy="3" r="2" fill="var(--ink)" stroke="none" />
+                </marker>
+              </defs>
+              <g fill="url(#hatch)" stroke-width="1.4">
+                <circle cx="75" cy="86" r="64" />
+                <circle cx="225" cy="86" r="64" />
+              </g>
+              <g fill="var(--paper)" stroke-width="1.5" marker-start="url(#vertex)" marker-mid="url(#vertex)">
+                <polygon points="44.95,29.49 126.78,48.38 137.6,99.31 105.05,142.51 11.01,87.12" />
+                <polygon points="199.99,27.09 225,22 259.86,32.33 270.25,40.75 288.21,75.99 287.36,100.4 263.52,137.11 240.48,148.1 225,150 183.01,134.3 164.86,107.89 169.02,54.97" />
+              </g>
+            </svg>
+          </article>
+
+          <article aria-labelledby="jacobian-heading">
+            <div class="copy">
+              <h3 id="jacobian-heading">Jacobian conjecture</h3>
+              <p>Does every polynomial map of the plane with a constant nonzero Jacobian determinant have a polynomial inverse? I use exact arithmetic to study pairs of polynomials of degrees 75 and 125.</p>
+            </div>
+            <svg viewBox="0 0 300 172" stroke="currentColor" stroke-width="1.3" fill="none" role="img" aria-label="A polynomial shear bends a square grid while preserving the area of each cell.">
+              <defs>
+                <path id="curve" d="M25 0Q-25 48 25 96" />
+              </defs>
+              <g transform="translate(14 38)">
+                <path d="M0 0H96V96H0Z M12 0V96M24 0V96M36 0V96M48 0V96M60 0V96M72 0V96M84 0V96 M0 12H96M0 24H96M0 36H96M0 48H96M0 60H96M0 72H96M0 84H96" />
+                <rect x="36" y="12" width="24" height="24" fill="url(#hatch)" stroke="var(--accent)" stroke-width="1.6" />
+              </g>
+              <path d="M123 86H151M145 80l6 6-6 6" stroke-width="1.5" />
+              <g transform="translate(165 38)">
+                <use href="#curve" />
+                <use href="#curve" x="12" />
+                <use href="#curve" x="24" />
+                <use href="#curve" x="36" />
+                <use href="#curve" x="48" />
+                <use href="#curve" x="60" />
+                <use href="#curve" x="72" />
+                <use href="#curve" x="84" />
+                <use href="#curve" x="96" />
+                <path d="M25 0h96M14.0625 12h96M6.25 24h96M1.5625 36h96M0 48h96M1.5625 60h96M6.25 72h96M14.0625 84h96M25 96h96" />
+                <path d="M50.0625 12h24Q64.6875 24 61.5625 36h-24Q40.6875 24 50.0625 12Z" fill="url(#hatch)" stroke="var(--accent)" stroke-width="1.6" />
+              </g>
+            </svg>
+          </article>
         </div>
       </section>
 
-      <div class="measure">
-        <section class="spread" id="freespace" aria-labelledby="freespace-heading">
-          <div class="prose">
-            <h2 id="freespace-heading">FreeSpace Open</h2>
-            <p>I wrote a Vulkan renderer from scratch for this space combat engine. In one month I tested at least 48 hypotheses and rewrote parts of the pipeline several times to track down visual bugs.</p>
-            <p>Try calling the lighting passes out of order and the code won’t compile. Each pass returns a value the next one needs.</p>
-            <div class="links">
-              <a href="https://github.com/danielchristiancazares/freespace2/tree/main/code/graphics/vulkan">Vulkan source</a>
-              <a href="https://github.com/danielchristiancazares/freespace2/blob/main/docs/VULKAN_ARCHITECTURE_OVERVIEW.md">How the renderer works</a>
+      <section class="projects" aria-labelledby="work-heading">
+        <h2 id="work-heading" tabindex="-1">Software</h2>
+        <div class="entries">
+          <article aria-labelledby="decompiler-heading">
+            <div class="copy">
+              <h3 id="decompiler-heading">Rust decompiler</h3>
+              <p>The decompiler translates x86-64 and Arm64 machine code into Rust. My tests compile and run the generated functions to check their behavior.</p>
             </div>
-          </div>
-          <figure class="passes">
-            <svg viewBox="0 0 580 265" role="img" aria-label="deferredLightingBegin returns DeferredGeometryCtx for deferredLightingEnd. That pass returns DeferredLightingCtx for deferredLightingFinish.">
+            <svg viewBox="0 0 300 172" fill="none" stroke="currentColor" aria-hidden="true">
               <defs>
-                <g id="layer" fill="none" stroke="currentColor">
-                  <ellipse rx="86" ry="21" stroke-width="1.5" />
-                  <ellipse rx="81" ry="18.5" />
-                  <ellipse rx="77" ry="17" stroke-dasharray="1 2.5"/>
-                  <ellipse rx="72" ry="15.5" stroke-dasharray="1 2.5"/>
-                  <ellipse rx="65" ry="14" stroke-dasharray="1 2.5"/>
-                  <ellipse rx="56" ry="12.5" stroke-dasharray="1 2.5"/>
-                  <ellipse rx="45" ry="10" stroke-dasharray="1 2.5"/>
-                  <ellipse rx="33" ry="7.5" stroke-dasharray="1 2.5"/>
-                  <ellipse rx="20" ry="5" stroke-dasharray="1 2.5"/>
-                  <path d="M86 0h48"/>
-                  <circle cx="134" r="2.5" fill="currentColor" />
-                </g>
-                <g id="pass">
-                  <path stroke="currentColor" d="M0 8v83m-4 -8l4 8l4 -8M135 50H14" fill="none" stroke-width="1.5"/>
-                  <circle r="4" fill="currentColor"/>
-                </g>
+                <marker id="arrow" markerWidth="6" markerHeight="6" refX="5.5" refY="3" orient="auto">
+                  <path d="M0 0L6 3 0 6 1.5 3Z" fill="currentColor" stroke="none" />
+                </marker>
               </defs>
-              <use href="#layer" x="96" y="32"/>
-              <use href="#layer" x="96" y="132"/>
-              <use href="#layer" x="96" y="232"/>
-              <g class="returns">
-                <use href="#pass" x="96" y="32"/>
-                <use href="#pass" x="96" y="132"/>
-                <circle cx="96" cy="232" r="4" fill="currentColor"/>
-                <text x="245" y="88">DeferredGeometryCtx</text>
-                <text x="245" y="188">DeferredLightingCtx</text>
+              <g stroke-width="1.8" marker-end="url(#arrow)">
+                <path d="M47 64V41Q47 29 59 29H118" />
+                <path d="M47 108V131Q47 143 59 143H118" />
+                <path d="M179 29H241Q253 29 253 41V67" />
+                <path d="M179 143H241Q253 143 253 131V105" />
               </g>
-              <text x="245" y="38">deferredLightingBegin</text>
-              <text x="245" y="138">deferredLightingEnd</text>
-              <text x="245" y="238">deferredLightingFinish</text>
+              <g stroke-width="1.8">
+                <rect x="18" y="64" width="58" height="44" />
+                <rect x="121" y="10" width="58" height="38" stroke="var(--accent)" />
+                <rect x="121" y="127" width="58" height="32" />
+                <rect x="224" y="70" width="58" height="32" />
+              </g>
+              <g stroke-width="2.3">
+                <path d="M27 74h12m4 0h24M27 80h25M27 86h8m4 0h17M27 92h21m4 0h13M27 98h14" />
+                <path d="M130 20h11m4 0h20M130 26h25M130 32h8m4 0h28M130 38h14m4 0h10" stroke="var(--accent)" />
+                <path d="M130 137h15m4 0h19M130 143h9m4 0h15M130 149h30" />
+                <path d="M233 80h28M233 86h12m4 0h24M233 92h17" />
+              </g>
             </svg>
-            <figcaption>Three passes in <a href="https://github.com/danielchristiancazares/freespace2/blob/main/code/graphics/vulkan/VulkanRenderer.h">VulkanRenderer.h</a></figcaption>
-          </figure>
-        </section>
+          </article>
 
-        <section class="spread lastlight" aria-labelledby="last-light-heading">
-          <div class="prose">
-            <h2 id="last-light-heading">Last Light</h2>
-            <p>You start alone in a district overrun by zombies. Scavenge supplies and recruit survivors who grow food, build shelters, and stand guard.</p>
-            <p>I built this survival game for the browser with JavaScript, Three.js, and WebGL 2.</p>
-            <div class="links"><a href="https://lastlight.danielcazares.com">Play Last Light</a></div>
-          </div>
-          <a class="game" href="https://lastlight.danielcazares.com" tabindex="-1" aria-label="Play Last Light">
-            <img src="/lastlight.webp" srcset="/lastlight-900.webp 900w, /lastlight.webp 1920w" sizes="(max-width: 800px) 90vw, (max-width: 1700px) 45vw, 768px" width="1920" height="1080" alt="A survivor in a yellow coat stands by a cabin at dawn in Last Light." loading="lazy" decoding="async" />
-          </a>
-        </section>
+          <article aria-labelledby="ocular-heading">
+            <div class="copy">
+              <h3 id="ocular-heading">Ocular Atlas</h3>
+              <p>I built a 3D viewer for scans of human eye tissue and an interactive model of the eye that traces light through the cornea and lens.</p>
+            </div>
+            <svg viewBox="0 0 300 172" fill="none" stroke="currentColor" role="img" aria-label="Light rays bend at the cornea and lens and meet on the retina.">
+              <g stroke-width="1.6">
+                <path d="M280 129Q246 110 241 96A74 74 0 0 0 114 35C82 43 82 129 114 137A74 74 0 0 0 235 118Q254 125 270 146" />
+                <path d="M116 38C168 -20 247 27 236 96Q243 115 275 134M116 134C143 161 205 166 232 113Q249 120 274 140" />
+                <path d="M121 40C164 -7 241 23 231 94M121 132C156 169 218 144 230 110" />
+                <path d="M132 52C145 52 158 70 158 86S145 120 132 120C116 120 116 52 132 52Z" />
+                <path d="M135 56C147 63 151 74 151 86S147 109 135 116M115 38Q84 86 115 134" />
+              </g>
+              <g id="iris">
+                <path d="M114 36Q124 32 134 25Q144 20 155 20Q141 25 143 32Q136 32 136 38Q130 36 128 43Q119 47 121 66Q110 51 114 36Z" fill="currentColor" />
+                <path d="M121 43L123 57M125 39L127 53M130 36L131 52M134 32L135 52M138 31L139 53M143 29L143 55" />
+              </g>
+              <use href="#iris" transform="translate(0 172) scale(1 -1)" />
+              <path d="M235 98C225 101 224 92 207 94M225 97Q214 97 207 103L199 104M236 108C217 103 226 119 204 119M221 113L217 125" stroke-width="1.1" />
+              <g stroke="var(--accent)" stroke-width="2.15">
+                <path d="M18 62H95L121 71L155 78L231 86L155 94L121 101L95 110H18M18 86H231" />
+                <circle cx="231" cy="86" r="2.7" fill="var(--accent)" />
+              </g>
+            </svg>
+          </article>
 
-        <section class="spread claims" aria-labelledby="claims-heading">
-          <h2 id="claims-heading">Healthcare claims</h2>
-          <p>I helped build a platform that processes large volumes of claims for price transparency and regulatory compliance. I worked on Kafka middleware, validated vendor APIs, and tested the system under load.</p>
-        </section>
+          <article id="last-light" aria-labelledby="last-light-heading">
+            <div class="copy">
+              <h3 id="last-light-heading">Last Light</h3>
+              <p>I built a 3D survival game for the browser. While you scavenge for supplies, the survivors you recruit grow food and defend your camp from zombies.</p>
+              <div class="links"><a href="https://lastlight.danielcazares.com/">Play Last Light</a></div>
+            </div>
+            <svg viewBox="0 0 300 172" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+              <defs>
+                <g id="pine" stroke-width="1.6">
+                  <path d="M0 0L-8 26 -3 23 -15 46 -7 42 -20 65 -9 59 -25 84 -9 77 -29 100 -1 90 28 101 11 76 24 84 9 60 19 65 6 41 14 47 3 21 7 26Z" fill="var(--paper)" />
+                  <path d="M0 12V115M0 30L-9 40M0 42L-13 57M0 53L-19 77M0 65L-12 81M0 76L-19 94M0 33L9 44M0 50L14 62M0 65L16 81M0 78L18 96" />
+                </g>
+                <pattern id="siding" width="5" height="5" patternTransform="skewY(10)" patternUnits="userSpaceOnUse">
+                  <path d="M0 1H5" stroke-width="0.85" />
+                </pattern>
+              </defs>
+              <g stroke-width="1.35">
+                <path d="M14 130L85 123 207 118 285 130M29 135L130 154 269 133M52 143L121 158M175 154L225 146M12 140H32M259 139H279" />
+                <use href="#pine" transform="translate(211 27) scale(.88)" />
+                <use href="#pine" transform="translate(244 19) scale(1.02)" />
+                <use href="#pine" transform="translate(61 14) scale(1.07)" />
+                <use href="#pine" transform="translate(30 62) scale(.64)" />
+              </g>
+              <g stroke-width="2">
+                <path d="M80 90L117 53 157 103V148L80 134Z" fill="var(--paper)" />
+                <path d="M80 90L117 53 157 103V148L80 134Z" fill="url(#siding)" />
+                <path d="M157 103L222 83V130L157 148Z" fill="currentColor" />
+                <path d="M70 94L115 45 185 34 233 87 156 109 116 55 78 96Z" fill="var(--paper)" />
+                <path d="M115 45L185 34 233 87 156 109Z" fill="url(#hatch)" />
+                <path d="M130 43L173 104M147 40L191 99M165 37L211 94" />
+                <path d="M101 137V100L121 103V141M86 138L124 145 117 150 79 142Z" fill="var(--paper)" />
+                <path d="M106 119H108" />
+                <circle cx="115" cy="81" r="8" fill="var(--paper)" />
+                <path d="M107 80L123 82M115 73V89" />
+                <path d="M171 112L205 103V123L171 132Z" fill="var(--paper)" />
+                <path d="M188 107V128M171 122L205 113" />
+              </g>
+            </svg>
+          </article>
+        </div>
+      </section>
 
-        <section class="spread writing" aria-labelledby="writing-heading">
-          <div class="prose">
-            <h2 id="writing-heading" tabindex="-1">Writing</h2>
-            <p>I’m writing <em>Mathematical Noir</em>, <em>Programming Philosophy in Latin</em>, and <em>On the Vulkan Port: A Post-Mortem</em>.</p>
-            <div class="links"><a href="/rss.xml">Subscribe by RSS</a></div>
-          </div>
-          <ul>
-            <li>
-              <a href="/architecture.html">Type-Driven Design in Rust</a>
-              <p>“If the borrow checker resists the design, redesign the architecture.”</p>
-            </li>
-            <li>
-              <a href="/ifa-spec.html">Invariant-First Architecture</a>
-              <p>“If the invalid state compiles, it will ship.”</p>
-            </li>
-            <li>
-              <a href="/llm-learnings.html">What I’ve Learned About LLMs</a>
-              <p>“Undo the original turn and send its answer back for review so the model evaluates it as a new task.”</p>
-            </li>
-          </ul>
-        </section>
-      </div>
+      <section class="writing" aria-labelledby="writing-heading">
+        <header>
+          <h2 id="writing-heading" tabindex="-1">Writing</h2>
+          <div class="links"><a href="/rss.xml">Subscribe by RSS</a></div>
+        </header>
+        <ul>
+          <li>
+            <h3><a href="/architecture.html">Type-Driven Design in Rust</a></h3>
+            <p>How to use Rust’s type system to rule out invalid states at compile time.</p>
+          </li>
+          <li>
+            <h3><a href="/ifa-spec.html">Invariant-First Architecture</a></h3>
+            <p>A specification for enforcing invariants as data moves through a program.</p>
+          </li>
+          <li>
+            <h3><a href="/llm-learnings.html">What I’ve Learned About LLMs</a></h3>
+            <p>How I write prompts, manage context, and check whether a model fixed a bug.</p>
+          </li>
+        </ul>
+      </section>
     </main>
 
-    <footer class="measure" id="about-heading">
-      <div class="spread" id="music-heading">
-        <p id="interests-heading">I make music in Ableton and experiment with Suno. I study Latin, medieval Christianity around 1400, and World War II history.</p>
-        <div>
-          <h2 id="contact-heading" tabindex="-1">I’m open to contracts.</h2>
-          <a class="email" href="mailto:daniel@danielcazares.com">daniel@danielcazares.com</a>
-        </div>
-      </div>
-      <div class="end">
-        <a href="#main-content">Daniel Cazares</a>
-        <svg viewBox="-20 -26 40 52" aria-hidden="true"><use href="#flare" fill="currentColor"/></svg>
+    <footer>
+      <h2 id="contact-heading" tabindex="-1">Contact</h2>
+      <div class="links">
+        <a class="email" href="mailto:daniel@danielcazares.com">daniel@danielcazares.com</a>
         <a href="https://github.com/danielchristiancazares">GitHub</a>
       </div>
     </footer>

@@ -1,5 +1,5 @@
 /*
- * A typeset view of NullPath's thin disk. Keep the disk and camera fixed
+ * A thin disk around a nonrotating black hole. Keep the disk and camera fixed
  * while varying the mass from zero to ten solar masses. One drawing unit
  * is GM/c² at the top of the scale. The zero-mass limit is an ellipse.
  */
@@ -13,7 +13,8 @@
     return;
   }
 
-  const textPath = document.getElementById("rim");
+  const farSide = document.getElementById("far-side").points.getItem(2);
+  const nearSide = document.getElementById("near-side").points.getItem(2);
   const mass = document.getElementById("mass");
   const maximumMass = Number(mass.max);
   const reading = document.getElementById("reading");
@@ -129,16 +130,11 @@
     return path;
   }
 
-  // The letters sit on the very same contour as the outermost stroke.
-  function setType(points) {
-    const arc = [];
-    for (let i = 0; i <= half; i++) {
-      const x = points[2 * i], y = points[2 * i + 1];
-      const px = centerX + zoom * (x * cos(roll) - y * sin(roll));
-      const py = centerY + zoom * (x * sin(roll) + y * cos(roll));
-      arc.push(px.toFixed(2) + " " + py.toFixed(2));
-    }
-    textPath.setAttribute("d", "M" + arc.join("L"));
+  // Attach each label to the projected rim as the light paths change.
+  function markRim(tip, edge, index) {
+    const x = edge[2 * index], y = edge[2 * index + 1];
+    tip.x = centerX + zoom * (x * cos(roll) - y * sin(roll));
+    tip.y = centerY + zoom * (x * sin(roll) + y * cos(roll));
   }
 
   // Reuse the same strokes as the light paths change.
@@ -241,7 +237,7 @@
     fill(surface, grain, 0.8);
     fill(surface, dust);
 
-    // Break the outer strokes where they approach the letters.
+    // Fine strokes extend beyond the disk at either end.
     for (let i = 0; i < 19; i++) {
       const ring = contour(outer + (i + random()) * 0.48, massFraction);
       const end = Math.floor(6 + random() * 17);
@@ -252,7 +248,8 @@
       pen.setLineDash([]);
     }
     stroke(line(edge), 1.7, accent);
-    setType(edge);
+    markRim(farSide, edge, 70);
+    markRim(nearSide, edge, 220);
   }
 
   function render(pixels) {
@@ -264,13 +261,12 @@
     const label = suns + (suns === 1 ? " solar mass" : " solar masses");
     reading.textContent = label;
     mass.setAttribute("aria-valuetext", label);
-    const explanation = suns === 0 ? "At zero mass, light travels straight." : bent;
+    const explanation = suns === 0 ? "Without gravity, the disk appears as a flat ellipse." : bent;
     if (light.textContent !== explanation) light.textContent = explanation;
     draw(suns / maximumMass);
   }
 
-  // Supersample the fine lines at rest. While dragging, spend the time
-  // recomputing the light paths and keep the SVG type at full resolution.
+  // Supersample the fine lines at rest and use a smaller canvas while dragging.
   function pixelWidth() {
     return Math.min(2880, Math.ceil(canvas.clientWidth * Math.max(1.5, devicePixelRatio)));
   }
@@ -290,18 +286,32 @@
   // Horizontal dragging on the illustration operates the same native slider.
   canvas.addEventListener("pointerdown", event => {
     if (!event.isPrimary || event.button !== 0) return;
-    const origin = event.clientX;
     const initial = mass.valueAsNumber;
     const distance = Math.min(mass.clientWidth, window.innerWidth * 0.42);
     function scrub(move) {
       if (move.pointerId !== event.pointerId) return;
-      mass.valueAsNumber = initial + (move.clientX - origin) / distance * maximumMass;
+      mass.valueAsNumber = initial + (move.clientX - event.clientX) / distance * maximumMass;
       preview();
     }
+
+    // A fast horizontal swipe can start inertial scrolling and absorb the
+    // next tap. Leave vertical scrolling and pinch zoom to the browser.
+    function preventHorizontalScroll(move) {
+      if (!move.cancelable || move.touches.length !== 1) return;
+      const finger = move.touches[0];
+      if (Math.abs(finger.clientX - event.clientX) > Math.abs(finger.clientY - event.clientY)) {
+        move.preventDefault();
+      }
+    }
+
     canvas.setPointerCapture(event.pointerId);
     canvas.addEventListener("pointermove", scrub);
+    if (event.pointerType === "touch") {
+      canvas.addEventListener("touchmove", preventHorizontalScroll, { passive: false });
+    }
     canvas.addEventListener("lostpointercapture", () => {
       canvas.removeEventListener("pointermove", scrub);
+      canvas.removeEventListener("touchmove", preventHorizontalScroll);
       redraw();
     }, { once: true });
   });

@@ -41,6 +41,11 @@ td:last-child, th:last-child { padding-right: 0; }
 .toc ul { columns: 2; column-gap: 32px; margin-top: 8px; padding: 0; list-style: none; font-size: 1.0625rem; line-height: 1.35; }
 .toc li { margin: 0; padding-block: 4px; break-inside: avoid; }
 
+@media (max-width: 700px) {
+  .site-head { flex-wrap: wrap; row-gap: 0; padding-bottom: 0; }
+  .site-name { font-size: 1.5rem; }
+  .site-head nav { order: 1; flex-basis: 100%; justify-content: space-between; font-size: 0.9375rem; }
+}
 @media (max-width: 600px) {
   main { padding-bottom: 72px; }
   article h2 { font-size: 1.5625rem; }

@@ -14,7 +14,7 @@
 
   function applyTheme(theme) {
     page.dataset.theme = theme;
-    themeColor.content = theme === 'dark' ? '#141514' : '#faf7ee';
+    themeColor.content = theme === 'dark' ? '#141a1f' : '#faf9f5';
   }
 
   // Set the colors before the browser paints the page.
